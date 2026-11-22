@@ -7,7 +7,7 @@ const AES = [
 ];
 
 /**
- * Rhythm case study card (600×480).
+ * Rhythm case study card (600×440).
  * Rest: grayscale. Hover / keyboard focus: color returns, then AE avatars pop in
  * one by one and their task text rolls out from behind each avatar.
  */
@@ -24,13 +24,6 @@ export default function RhythmCard({
             src={screenshot}
             alt="Salesloft Rhythm workspace: welcome tasks, pipeline metrics, an activity leaderboard and a prioritized accounts list"
           />
-        </div>
-        <div className="rc__caption">
-          <div className="rc__title-row">
-            <h3 className="rc__title">Rhythm</h3>
-            <span className="rc__year">2024–2025</span>
-          </div>
-          <p className="rc__meta">Salesloft | Product Design, User Testing</p>
         </div>
       </div>
 

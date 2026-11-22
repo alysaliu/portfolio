@@ -1,10 +1,11 @@
 /* Rhythm card */
 .rc {
   --rc-ground: #241B47;
+  --pop-scale: .75; /* popup size */
   position: relative;
   display: block;
   width: 600px;
-  height: 480px;
+  height: 440px;
   border-radius: 24px;
   color: #fff;
   text-decoration: none;
@@ -21,28 +22,23 @@
   transition: filter 360ms ease;
 }
 .rc__shot {
-  position: absolute; left: 144px; top: 44px; width: 480px; height: 298px;
+  position: absolute; left: 90px; top: 60px; width: 540px; height: 320px;
   border-radius: 10px 0 0 10px; overflow: hidden;
   box-shadow: 0 20px 40px rgba(8,4,24,.45);
   transition: transform 360ms cubic-bezier(.2,.8,.2,1);
 }
-.rc__shot img { display: block; width: 480px; height: auto; }
+.rc__shot img { display: block; width: 540px; height: auto; }
 
-.rc__caption { position: absolute; left: 32px; right: 32px; bottom: 32px; display: flex; flex-direction: column; gap: 8px; }
-.rc__title-row { display: flex; align-items: center; gap: 12px; }
-.rc__title { margin: 0; font-family: var(--serif, Newsreader, Georgia, serif); font-weight: 500; font-size: 24px; line-height: 30px; letter-spacing: -.04em; color: #fff; }
-.rc__year { font-size: 14px; line-height: 18px; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.32); color: #C9C3DE; }
-.rc__meta { margin: 0; font-size: 16px; line-height: 22px; color: #B7B0CF; }
 
 /* AE toasts: avatar pops in, then the pill unclips from behind it. --d = stagger. */
 .rc__toast {
   position: absolute; height: 52px;
   opacity: 0; pointer-events: none;
-  transform: scale(.6); transform-origin: 26px 26px;
+  transform: scale(calc(var(--pop-scale) * .6)); transform-origin: 26px 26px;
   filter: drop-shadow(0 12px 22px rgba(8,4,24,.28)) drop-shadow(0 2px 4px rgba(8,4,24,.16));
   transition: opacity 200ms ease, transform 250ms ease;
 }
-.rc__toast--1 { left: -90px;  top: -28px; --d: 0ms; }
+.rc__toast--1 { left: -90px;  top: 20px; --d: 0ms; }
 .rc__toast--2 { left: -116px; top: 180px; --d: 450ms; }
 .rc__toast--3 { left: 360px;  top: 247px; --d: 900ms; }
 
@@ -64,7 +60,7 @@
 .rc:hover .rc__body, .rc:focus-visible .rc__body, .rc.is-open .rc__body { filter: none; }
 .rc:hover .rc__shot, .rc:focus-visible .rc__shot, .rc.is-open .rc__shot { transform: translateY(-4px); }
 .rc:hover .rc__toast, .rc:focus-visible .rc__toast, .rc.is-open .rc__toast {
-  opacity: 1; transform: none;
+  opacity: 1; transform: scale(var(--pop-scale));
   transition: opacity 350ms ease var(--d), transform 650ms cubic-bezier(.34,1.4,.64,1) var(--d);
 }
 .rc:hover .rc__pill, .rc:focus-visible .rc__pill, .rc.is-open .rc__pill {
@@ -73,6 +69,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rc__toast, .rc__shot { transform: none !important; }
+  .rc__shot { transform: none !important; }
+  .rc__toast { transform: scale(var(--pop-scale)) !important; }
   .rc__pill { clip-path: none !important; transition: none !important; }
 }

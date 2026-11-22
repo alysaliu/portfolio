@@ -25,7 +25,7 @@ html { scroll-behavior: smooth; }
 
 body {
   font-family: var(--sans);
-  font-weight: 300;
+  font-weight: 500;
   font-size: var(--fs-sm);
   line-height: 1.5;
   color: var(--ink);
@@ -254,7 +254,7 @@ a.placeholder:hover {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
 }
 
-/* Animated case study cards are a fixed 600×480 and pop popups out ~130px past
+/* Animated case study cards are a fixed 600×440 and pop popups out ~130px past
    their edges on hover, so the column stays overflow: visible with room around it. */
 .works {
   display: grid;
@@ -263,12 +263,34 @@ a.placeholder:hover {
   margin: 0 auto;
   padding-top: 64px; /* room for popups above the first card */
 }
-/* Connect Portal (no animated card yet) matches the animated cards' size. */
-.works .work.work--portal {
-  width: 600px;
-  height: 480px;
-  aspect-ratio: auto;
-  border-radius: 24px;
+/* Text around each card: title above, roles + company/year below. */
+.work-item { width: 600px; }
+.work-item__title {
+  margin: 0 0 12px;
+  font-size: var(--fs-md);
+  line-height: 30px;
+}
+.work-item__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+.work-item__roles { color: var(--ink); }
+.work-item__org {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  color: #555;
+}
+.work-item__year {
+  font-size: var(--fs-sm);
+  line-height: 20px;
+  padding: 3px 12px;
+  border: 1px solid #c8c8c8;
+  border-radius: 999px;
 }
 .work { aspect-ratio: 3 / 2; }
 

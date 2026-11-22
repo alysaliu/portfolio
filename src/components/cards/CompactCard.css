@@ -1,0 +1,50 @@
+/* Compact case study card: same width and type as the animated cards, a shorter height. */
+.cc {
+  position: relative;
+  display: block;
+  width: 600px;
+  height: 270px;
+  border-radius: 24px;
+  text-decoration: none;
+  font-family: var(--sans, Inter, system-ui, sans-serif);
+  outline-offset: 4px;
+}
+
+.cc__body {
+  position: absolute; inset: 0;
+  border-radius: 24px; overflow: hidden;
+  background: var(--cc-ground);
+  filter: grayscale(1) brightness(.92);
+  transition: filter 360ms ease;
+}
+.cc--dark  { --cc-ground: linear-gradient(180deg, #8f84a0 0%, #3e3870 50%, #07074d 100%); color: #fff; }
+.cc--light { --cc-ground: linear-gradient(180deg, #ffffff 0%, #f1f1f1 100%); color: var(--ink, #111); }
+.cc--light .cc__body { filter: grayscale(1); } /* don't dim the light card to gray */
+
+/* Screenshot starts halfway across, centered vertically, runs off the right edge */
+.cc__shot {
+  position: absolute; left: 190px; top: 40px; width: 430px; height: 190px;
+  border-radius: 10px 0 0 10px; overflow: hidden;
+  box-shadow: 0 16px 32px rgba(8,4,24,.28);
+  background: #fff;
+  transition: transform 360ms cubic-bezier(.2,.8,.2,1);
+}
+.cc__shot--flush { top: 0; height: auto; border-radius: 0 0 0 16px; }
+.cc__shot--peek { top: 56px; height: auto; border-radius: 12px 0 0 0; }
+.cc__shot img { display: block; width: 100%; height: auto; }
+.cc--light .cc__shot { box-shadow: 0 12px 28px rgba(0,0,0,.12); }
+
+
+
+/* Hover / focus */
+.cc:hover .cc__body, .cc:focus-visible .cc__body { filter: none; }
+.cc:hover .cc__shot, .cc:focus-visible .cc__shot { transform: translateY(-4px); }
+.cc:hover .cc__shot--flush, .cc:focus-visible .cc__shot--flush { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cc__shot { transform: none !important; }
+}
+
+
+
+

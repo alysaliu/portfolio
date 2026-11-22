@@ -32,7 +32,7 @@ function useTypedPrompt(active, open) {
 }
 
 /**
- * Instant Ledger case study card (600×480).
+ * Instant Ledger case study card (600×440).
  * Rest: grayscale. Hover / keyboard focus: color returns and two callouts
  * animate out past the card edges; the prompt types itself out. `open` forces the hover state.
  */
@@ -63,13 +63,6 @@ export default function InstantLedgerCard({
             src={screenshot}
             alt="Supio case workspace: the AI chat built a damages ledger for Rivera, Daniel, showing billing totals by provider"
           />
-        </div>
-        <div className="ilc__caption">
-          <div className="ilc__title-row">
-            <h3 className="ilc__title">Instant Ledger</h3>
-            <span className="ilc__year">2025–2026</span>
-          </div>
-          <p className="ilc__meta">Supio | Product Design, UX Research, Design Engineering</p>
         </div>
       </div>
 

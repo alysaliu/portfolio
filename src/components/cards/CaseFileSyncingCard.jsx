@@ -1,7 +1,7 @@
 import './CaseFileSyncingCard.css';
 
 /**
- * Case file syncing card (600×480).
+ * Case file syncing card (600×440).
  * Rest: grayscale. Hover / keyboard focus: color returns, the sync status bar pops
  * out, a cursor clicks Sync, the icon spins and "1h ago" becomes "just now".
  * The Manage connections screenshot is cropped to the top of the dialog (above Cancel / Save).
@@ -19,13 +19,6 @@ export default function CaseFileSyncingCard({
             src={screenshot}
             alt="Manage connections dialog syncing a SmartAdvocate matter and a Box folder to a case"
           />
-        </div>
-        <div className="cfc__caption">
-          <div className="cfc__title-row">
-            <h3 className="cfc__title">Case file syncing</h3>
-            <span className="cfc__year">2026</span>
-          </div>
-          <p className="cfc__meta">Supio | Product Design, User Testing</p>
         </div>
       </div>
 

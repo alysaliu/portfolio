@@ -9,17 +9,58 @@ export const experience = [
 ];
 
 // Selected works, in display order. `card` picks the component in Works.jsx.
-// The animated cards (ledger, rhythm, case-file-syncing) hold their own copy and screenshots;
-// only the link lives here.
+// The title sits above each card; roles below on the left, company + year below on the right.
 export const works = [
-  { card: 'ledger', href: '#' },
-  { card: 'rhythm', href: '#' },
-  { card: 'case-file-syncing', href: '#' },
   {
-    card: 'portal',
+    card: 'ledger',
+    href: '#',
+    title: 'Instant Ledger',
+    company: 'Supio',
+    year: '2025–2026',
+    roles: 'Product Design, UX Research, Design Engineering',
+  },
+  {
+    card: 'rhythm',
+    href: '#',
+    title: 'Rhythm',
+    company: 'Salesloft',
+    year: '2024–2025',
+    roles: 'Product Design, User Testing',
+  },
+  {
+    card: 'case-file-syncing',
+    href: '#',
+    title: 'Case file syncing',
+    company: 'Supio',
+    year: '2026',
+    roles: 'Product Design, User Testing',
+  },
+  // Shorter cards (CompactCard) also take a screenshot.
+  {
+    card: 'compact',
+    id: 'ai',
+    href: '#',
+    title: 'How I work with AI',
+    company: 'Supio',
+    year: '2026',
+    roles: 'Product Design, Data analysis, Design Engineering',
+    image: 'assets/work/ai-chat-input.png',
+    alt: 'Supio chat input: Write message, with a note that AI can make mistakes',
+    variant: 'dark',
+    flush: true,
+  },
+  {
+    card: 'compact',
+    id: 'portal',
     href: '#',
     title: 'Connect Portal',
-    meta: 'Mastercard (Contract) | Product Design, User Research',
+    company: 'Mastercard (Contract)',
+    year: '2022',
+    roles: 'Product Design, User Research',
+    image: 'assets/work/connect-portal.jpg',
+    alt: 'Mastercard Connect contacts table with search, filters, and a list of external contacts',
+    variant: 'light',
+    peek: true, // top-left corner shows; runs off the right and bottom edges
   },
 ];
 
