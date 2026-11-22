@@ -1,0 +1,79 @@
+/* Instant Ledger card — tweak the two custom properties to restyle. */
+.ilc {
+  --ilc-ground: #0F1D30;
+  --ilc-accent: #174049;
+  position: relative;
+  display: block;
+  width: 600px;
+  height: 480px;
+  border-radius: 24px;
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--sans, Inter, system-ui, sans-serif);
+  outline-offset: 4px;
+}
+.ilc:hover, .ilc:focus-visible, .ilc.is-open { z-index: 2; }
+
+.ilc__body {
+  position: absolute; inset: 0;
+  border-radius: 24px; overflow: hidden;
+  background: var(--ilc-ground);
+  filter: grayscale(1) brightness(.92);
+  transition: filter 360ms ease;
+}
+.ilc__shot {
+  position: absolute; left: 144px; top: 44px; width: 480px;
+  border-radius: 10px 0 0 10px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.14); border-right: 0;
+  box-shadow: 0 20px 40px rgba(3,8,18,.45);
+  background: #fff;
+  transition: transform 360ms cubic-bezier(.2,.8,.2,1);
+}
+.ilc__shot img { display: block; width: 480px; height: auto; }
+
+.ilc__caption { position: absolute; left: 32px; right: 32px; bottom: 32px; display: flex; flex-direction: column; gap: 8px; }
+.ilc__caption p, .ilc__caption h3 { margin: 0; }
+.ilc__title-row { display: flex; align-items: center; gap: 12px; }
+.ilc__year { font-size: 14px; line-height: 18px; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.32); color: #C3CDDB; }
+.ilc__title { font-family: var(--serif, Newsreader, Georgia, serif); font-weight: 500; font-size: 24px; line-height: 30px; letter-spacing: -.04em; color: #fff; }
+.ilc__meta { font-size: 16px; line-height: 22px; color: #A9B4C4; }
+
+/* Callouts */
+.ilc__pop {
+  position: absolute; box-sizing: border-box;
+  background: #fff; color: #141A24; border-radius: 16px;
+  box-shadow: 0 16px 36px rgba(3,8,18,.28), 0 2px 6px rgba(3,8,18,.16);
+  display: flex; flex-direction: column; gap: 12px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 240ms ease, transform 360ms cubic-bezier(.2,.8,.2,1);
+}
+.ilc__pop--prompt { left: 432px; top: -72px; width: 300px; padding: 16px 16px 12px; transform: translate(-36px,36px) scale(.9); }
+.ilc__pop--check  { left: -210px; top: 204px; width: 320px; padding: 16px; transform: translate(48px,-12px) scale(.9); transition-delay: 60ms; }
+
+.ilc__prompt-text { display: flex; align-items: center; font-weight: 400; font-size: 16px; line-height: 22px; letter-spacing: -.01em; }
+.ilc__caret { display: inline-block; width: 2px; height: 18px; margin-left: 3px; background: var(--ilc-accent); }
+.ilc__caret.is-blinking { animation: ilc-blink 1s steps(1) infinite; }
+@keyframes ilc-blink { 50% { opacity: 0; } }
+.ilc__prompt-row { display: flex; align-items: center; gap: 12px; }
+.ilc__spacer { flex-grow: 1; }
+.ilc__send { width: 32px; height: 32px; border-radius: 16px; background: var(--ilc-accent); display: flex; align-items: center; justify-content: center; }
+
+.ilc__check-row { display: flex; align-items: center; gap: 8px; }
+.ilc__check-q { flex-grow: 1; font-size: 16px; line-height: 22px; font-weight: 600; }
+.ilc__btn { height: 32px; box-sizing: border-box; padding: 0 14px; border-radius: 16px; font-size: 16px; font-weight: 600; display: flex; align-items: center; }
+.ilc__btn--yes { background: var(--ilc-accent); color: #fff; }
+.ilc__btn--no { border: 1.5px solid #CDD3DD; color: #141A24; }
+.ilc__rule { height: 1px; background: #E6E9EE; }
+.ilc__check-meta { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 22px; color: #4A5464; font-variant-numeric: tabular-nums; }
+.ilc__strong { color: #141A24; font-weight: 500; }
+.ilc__dot { color: #A3ABB8; }
+
+/* Hover / focus / forced-open */
+.ilc:hover .ilc__body, .ilc:focus-visible .ilc__body, .ilc.is-open .ilc__body { filter: none; }
+.ilc:hover .ilc__shot, .ilc:focus-visible .ilc__shot, .ilc.is-open .ilc__shot { transform: translateY(-4px); }
+.ilc:hover .ilc__pop, .ilc:focus-visible .ilc__pop, .ilc.is-open .ilc__pop { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ilc__pop, .ilc__shot { transform: none !important; transition: opacity 160ms ease; }
+  .ilc__caret.is-blinking { animation: none; }
+}

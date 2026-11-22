@@ -1,0 +1,21 @@
+<svg width="116" height="116" viewBox="0 0 116 116" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g filter="url(#filter0_d_5_37)">
+<rect x="25.1196" y="13.1429" width="71.8571" height="71.8571" transform="rotate(5 25.1196 13.1429)" fill="url(#pattern0_5_37)" shape-rendering="crispEdges"/>
+</g>
+<defs>
+<filter id="filter0_d_5_37" x="-0.000209808" y="2.57492e-05" width="115.56" height="115.561" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="5.71429"/>
+<feGaussianBlur stdDeviation="9.42857"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_5_37"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_5_37" result="shape"/>
+</filter>
+<pattern id="pattern0_5_37" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_5_37" transform="scale(0.01)"/>
+</pattern>
+<image id="image0_5_37" width="100" height="100" preserveAspectRatio="none" xlink:href="data:image/png;base64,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"/>
+</defs>
+</svg>
