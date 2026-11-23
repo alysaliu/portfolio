@@ -1,6 +1,6 @@
 /* Case file syncing card */
 .cfc {
-  --cfc-ground: #2B3F73;
+  --cfc-ground: linear-gradient(180deg, #5f74a8 0%, #2b3f73 50%, #15214a 100%);
   --pop-scale: .75; /* popup size */
   --cfc-delay: 900ms; /* wait before the cursor comes in to click Sync */
   position: relative;
@@ -34,14 +34,14 @@
 
 /* Sync status bar */
 .cfc__status {
-  position: absolute; left: -110px; top: 20px;
+  position: absolute; left: 372px; top: -32px; /* upper-right, near the Instant Ledger prompt spot */
   display: flex; align-items: center; gap: 12px;
   height: 52px; box-sizing: border-box; padding: 0 8px 0 18px;
   background: #F7F6F2; border: 1px solid #E2E0DA; border-radius: 14px;
   box-shadow: 0 16px 32px rgba(6,12,32,.3), 0 2px 6px rgba(6,12,32,.16);
-  color: #3A3833; font-size: 16px; line-height: 22px; white-space: nowrap;
+  color: #3A3833; font-size: 16px; line-height: 22px; font-weight: 500; white-space: nowrap;
   opacity: 0; pointer-events: none;
-  transform: translate(36px,20px) scale(calc(var(--pop-scale) * .85)); transform-origin: left center;
+  transform: translate(-36px,36px) scale(calc(var(--pop-scale) * .85)); transform-origin: left bottom;
   transition: opacity 200ms ease, transform 250ms ease;
 }
 .cfc__dot { width: 10px; height: 10px; border-radius: 5px; background: #3F7D3A; }

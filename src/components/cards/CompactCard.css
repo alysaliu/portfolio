@@ -23,14 +23,14 @@
 
 /* Screenshot starts halfway across, centered vertically, runs off the right edge */
 .cc__shot {
-  position: absolute; left: 190px; top: 40px; width: 430px; height: 190px;
+  position: absolute; left: 100px; top: 40px; width: 520px; height: 190px;
   border-radius: 10px 0 0 10px; overflow: hidden;
   box-shadow: 0 16px 32px rgba(8,4,24,.28);
   background: #fff;
   transition: transform 360ms cubic-bezier(.2,.8,.2,1);
 }
 .cc__shot--flush { top: 0; height: auto; border-radius: 0 0 0 16px; }
-.cc__shot--peek { top: 56px; height: auto; border-radius: 12px 0 0 0; }
+.cc__shot--peek { top: 40px; height: auto; border-radius: 12px 0 0 0; }
 .cc__shot img { display: block; width: 100%; height: auto; }
 .cc--light .cc__shot { box-shadow: 0 12px 28px rgba(0,0,0,.12); }
 
@@ -44,6 +44,8 @@
 @media (prefers-reduced-motion: reduce) {
   .cc__shot { transform: none !important; }
 }
+
+
 
 
 

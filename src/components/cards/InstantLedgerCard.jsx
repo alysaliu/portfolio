@@ -33,7 +33,7 @@ function useTypedPrompt(active, open) {
 
 /**
  * Instant Ledger case study card (600×440).
- * Rest: grayscale. Hover / keyboard focus: color returns and two callouts
+ * Rest: grayscale. Hover / keyboard focus: color returns and the prompt callout
  * animate out past the card edges; the prompt types itself out. `open` forces the hover state.
  */
 export default function InstantLedgerCard({
@@ -66,7 +66,7 @@ export default function InstantLedgerCard({
         </div>
       </div>
 
-      {/* Decorative callouts — pictures of UI, hidden from assistive tech */}
+      {/* Decorative callout — a picture of UI, hidden from assistive tech */}
       <div className="ilc__pop ilc__pop--prompt" aria-hidden="true">
         <div className="ilc__prompt-text">
           <span>{PROMPT.slice(0, typed)}</span>
@@ -85,22 +85,6 @@ export default function InstantLedgerCard({
           <span className="ilc__send">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
           </span>
-        </div>
-      </div>
-
-      <div className="ilc__pop ilc__pop--check" aria-hidden="true">
-        <div className="ilc__check-row">
-          <span className="ilc__check-q">Is this charge related?</span>
-          <span className="ilc__btn ilc__btn--yes">Yes</span>
-          <span className="ilc__btn ilc__btn--no">No</span>
-        </div>
-        <div className="ilc__rule" />
-        <div className="ilc__check-meta">
-          <span className="ilc__strong">$19.00</span>
-          <span className="ilc__dot">·</span>
-          <span>Physical Therapy</span>
-          <span className="ilc__dot">·</span>
-          <span>9/13/23</span>
         </div>
       </div>
     </a>

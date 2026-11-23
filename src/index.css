@@ -25,7 +25,7 @@ html { scroll-behavior: smooth; }
 
 body {
   font-family: var(--sans);
-  font-weight: 500;
+  font-weight: 300;
   font-size: var(--fs-sm);
   line-height: 1.5;
   color: var(--ink);
@@ -67,6 +67,7 @@ main {
   padding: 24px var(--gutter);
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(8px);
+  font-weight: 500;
 }
 .nav__logo img { width: 96px; height: auto; }
 .nav__right { display: flex; align-items: center; gap: 12px; }
@@ -90,10 +91,10 @@ main {
   column-gap: 100px;
   row-gap: 48px;
   align-items: center;
-  padding: 48px 0 120px;
+  padding: 16px 0 24px;
 }
 .hero__text { max-width: 760px; }
-.hero h1 { margin-bottom: 40px; }
+.hero h1 { margin-bottom: 32px; }
 .hero h1 em { font-style: italic; }
 .hero p + p { margin-top: 16px; }
 
@@ -240,7 +241,7 @@ mark {
 
 /* Sections */
 .section { padding-bottom: 96px; }
-.section h2 { margin-bottom: 32px; }
+.section h2 { margin-bottom: 24px; }
 #work h2, #play h2 { text-align: center; }
 
 .placeholder {
@@ -259,9 +260,9 @@ a.placeholder:hover {
 .works {
   display: grid;
   justify-items: center;
-  gap: 64px;
+  gap: 48px;
   margin: 0 auto;
-  padding-top: 64px; /* room for popups above the first card */
+  padding-top: 12px; /* room for popups above the first card */
 }
 /* Text around each card: title above, roles + company/year below. */
 .work-item { width: 600px; }
@@ -372,44 +373,66 @@ a.placeholder:hover {
 .about h3 { margin: 0 0 24px; }
 .about p { max-width: 680px; }
 .about p + p { margin-top: 24px; }
+.about__text { width: 100%; max-width: 600px; text-align: left; }
 .about__divider {
   width: 52px;
-  margin: 40px auto;
+  margin: 40px 0;
   border: 0;
   border-top: 1px solid #ddd;
 }
 
-/* Polaroid fan below "About me" */
+/* Experience / Education lists at the bottom of About */
+.history { width: 100%; max-width: 600px; margin-top: 96px; text-align: left; font-weight: 400; }
+.history + .history { margin-top: 80px; }
+.about .history__title { margin: 0 0 16px; font-size: var(--fs-md); }
+.history__list { list-style: none; border-top: 1px solid #e5e5e5; }
+.history__row {
+  display: grid;
+  grid-template-columns: 184px 1fr;
+  gap: 32px;
+  padding: 24px 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+.about .history__row p { max-width: none; margin: 0; }
+.history__org { display: inline-flex; align-items: center; gap: 4px; font-weight: 500; }
+.history__org svg { color: var(--muted); transition: transform 0.3s var(--ease-out); }
+.history__org:hover svg { transform: translate(2px, -2px); }
+.history__dates { color: var(--muted); }
+.history__role { color: var(--ink); }
+.history__step { color: var(--muted); }
+.history__tag { margin-left: 8px; color: var(--muted); }
+.about .history__row .history__note { margin-top: 4px; font-size: 14px; color: var(--muted); }
+
+/* Polaroids below "About me": a row of tiles, each tilted a few degrees like the logos */
 .polaroids {
   width: 100%;
   overflow-x: clip; /* rotated cards never widen the page */
   overflow-y: visible;
-  padding: 0 16px 48px;
+  padding: 16px 16px 24px;
   display: flex;
   justify-content: center;
   align-items: flex-start;
+  gap: 16px;
   margin: 24px 0 48px;
 }
 .polaroid {
   --rot: 0deg;
-  --lift: 0px;
   flex: 0 0 auto;
   width: 200px;
-  margin: 0 -14px;
   padding: 12px 12px 48px; /* thick polaroid bottom edge */
   background: #fff;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08);
-  transform: translateY(var(--lift)) rotate(var(--rot));
+  transform: rotate(var(--rot));
   transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
 }
-.polaroid:nth-child(1) { --rot: -9deg; --lift: 40px; z-index: 1; }
-.polaroid:nth-child(2) { --rot: -3deg; --lift: 12px; z-index: 2; }
-.polaroid:nth-child(3) { --rot: 0deg;  --lift: 0px;  z-index: 3; }
-.polaroid:nth-child(4) { --rot: 3deg;  --lift: 12px; z-index: 2; }
-.polaroid:nth-child(5) { --rot: 9deg;  --lift: 40px; z-index: 1; }
+.polaroid:nth-child(1) { --rot: -5deg; }
+.polaroid:nth-child(2) { --rot: 4deg; }
+.polaroid:nth-child(3) { --rot: -3deg; }
+.polaroid:nth-child(4) { --rot: 5deg; }
+.polaroid:nth-child(5) { --rot: -4deg; }
 .polaroid:hover {
   z-index: 4;
-  transform: translateY(calc(var(--lift) - 8px)) rotate(var(--rot)) scale(1.04);
+  transform: translateY(-4px) rotate(var(--rot)) scale(1.05);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16), 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 .polaroid__photo {
@@ -464,7 +487,8 @@ a.placeholder:hover {
   .work { aspect-ratio: 4 / 3; }
 }
 @media (max-width: 900px) {
-  .polaroid { width: 150px; margin: 0 -18px; padding: 8px 8px 32px; }
+  .polaroids { gap: 10px; }
+  .polaroid { width: 150px; padding: 8px 8px 32px; }
   .polaroid__photo span { display: none; }
   .polaroid__photo img {
   position: absolute;
@@ -477,7 +501,8 @@ a.placeholder:hover {
 }
 @media (max-width: 600px) {
   .polaroids { margin-bottom: 64px; }
-  .polaroid { width: 24%; margin: 0 -3%; padding: 5px 5px 20px; }
+  .polaroids { gap: 6px; }
+  .polaroid { width: 18%; padding: 5px 5px 20px; }
   .polaroid__photo img {
   position: absolute;
   inset: 0;
@@ -486,9 +511,8 @@ a.placeholder:hover {
   object-fit: cover;
 }
 .polaroid figcaption { font-size: 14px; white-space: nowrap; }
-  .polaroid:nth-child(1) { --lift: 24px; }
-  .polaroid:nth-child(5) { --lift: 24px; }
-  .about__divider { margin: 32px auto; }
+  .about__divider { margin: 32px 0; }
+  .history__row { grid-template-columns: 1fr; gap: 8px; }
 }
 @media (max-width: 600px) {
   h1, h2 { font-size: var(--fs-md); }

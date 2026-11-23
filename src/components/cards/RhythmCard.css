@@ -1,6 +1,6 @@
 /* Rhythm card */
 .rc {
-  --rc-ground: #241B47;
+  --rc-ground: linear-gradient(180deg, #9a88b0 0%, #4a3878 50%, #1e1447 100%);
   --pop-scale: .75; /* popup size */
   position: relative;
   display: block;
@@ -45,7 +45,7 @@
 .rc__pill {
   display: flex; align-items: center; height: 52px; box-sizing: border-box;
   padding: 0 20px 0 58px; background: #fff; border-radius: 26px;
-  color: #1B1730; font-size: 16px; line-height: 22px; white-space: nowrap;
+  color: #1B1730; font-size: 16px; line-height: 22px; font-weight: 500; white-space: nowrap;
   clip-path: inset(0 calc(100% - 52px) 0 0 round 26px);
   transition: clip-path 200ms ease;
 }

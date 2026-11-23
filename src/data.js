@@ -80,6 +80,28 @@ export const polaroids = [
   {},
 ];
 
+// Experience + Education lists at the bottom of About.
+export const history = [
+  {
+    title: 'Experience',
+    rows: [
+      { org: 'Supio', href: 'https://www.supio.com', dates: '2025 – Present', role: 'Senior Product Designer' },
+      { org: 'Salesloft', href: 'https://www.salesloft.com', dates: '2024 – 2025', role: 'Associate Product Designer → Product Designer' },
+      { org: 'Drift', href: 'https://www.drift.com', dates: '2023 – 2024', role: 'Product Design Intern → Associate Product Designer',
+        note: 'Acquired by Salesloft in 2024' },
+      { org: 'Playbook', href: 'https://www.playbook.com', dates: '2022', role: 'Product Designer', tag: 'Contract' },
+      { org: 'Anchorage Digital', href: 'https://www.anchorage.com', dates: '2022', role: 'Product Designer', tag: 'Intern' },
+      { org: 'Mastercard', href: 'https://www.mastercard.com', dates: '2022', role: 'Product Designer', tag: 'Contract' },
+    ],
+  },
+  {
+    title: 'Education',
+    rows: [
+      { org: 'UC Berkeley', href: 'https://www.berkeley.edu', dates: '2020 – 2023', role: 'B.A. Computer Science, Cognitive Science' },
+    ],
+  },
+];
+
 export const links = {
   email: 'alysaluu@gmail.com',
   linkedin: '#', // TODO: add LinkedIn URL

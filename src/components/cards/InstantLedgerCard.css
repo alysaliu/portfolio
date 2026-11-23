@@ -1,6 +1,6 @@
 /* Instant Ledger card — tweak the two custom properties to restyle. */
 .ilc {
-  --ilc-ground: #0F1D30;
+  --ilc-ground: linear-gradient(180deg, #2d5d8c 0%, #173a60 50%, #0b2340 100%);
   --ilc-accent: #174049;
   --pop-scale: .75; /* popup size */
   position: relative;
@@ -37,13 +37,13 @@
 .ilc__pop {
   position: absolute; box-sizing: border-box;
   background: #fff; color: #141A24; border-radius: 16px;
+  font-weight: 500; /* popups use Manrope medium */
   box-shadow: 0 16px 36px rgba(3,8,18,.28), 0 2px 6px rgba(3,8,18,.16);
   display: flex; flex-direction: column; gap: 12px;
   opacity: 0; pointer-events: none;
   transition: opacity 240ms ease, transform 360ms cubic-bezier(.2,.8,.2,1);
 }
 .ilc__pop--prompt { left: 432px; top: -72px; width: 300px; padding: 16px 16px 12px; transform: translate(-36px,36px) scale(calc(var(--pop-scale) * .9)); transform-origin: left bottom; }
-.ilc__pop--check  { left: -240px; top: 190px; width: 320px; padding: 16px; transform: translate(48px,-12px) scale(calc(var(--pop-scale) * .9)); transform-origin: right center; transition-delay: 60ms; }
 
 .ilc__prompt-text { display: flex; align-items: center; font-weight: 500; font-size: 16px; line-height: 22px; letter-spacing: -.01em; }
 .ilc__caret { display: inline-block; width: 2px; height: 18px; margin-left: 3px; background: var(--ilc-accent); }
@@ -53,15 +53,6 @@
 .ilc__spacer { flex-grow: 1; }
 .ilc__send { width: 32px; height: 32px; border-radius: 16px; background: var(--ilc-accent); display: flex; align-items: center; justify-content: center; }
 
-.ilc__check-row { display: flex; align-items: center; gap: 8px; }
-.ilc__check-q { flex-grow: 1; font-size: 16px; line-height: 22px; font-weight: 600; }
-.ilc__btn { height: 32px; box-sizing: border-box; padding: 0 14px; border-radius: 16px; font-size: 16px; font-weight: 600; display: flex; align-items: center; }
-.ilc__btn--yes { background: var(--ilc-accent); color: #fff; }
-.ilc__btn--no { border: 1.5px solid #CDD3DD; color: #141A24; }
-.ilc__rule { height: 1px; background: #E6E9EE; }
-.ilc__check-meta { display: flex; align-items: center; gap: 8px; font-size: 16px; line-height: 22px; color: #4A5464; font-variant-numeric: tabular-nums; }
-.ilc__strong { color: #141A24; font-weight: 500; }
-.ilc__dot { color: #A3ABB8; }
 
 /* Hover / focus / forced-open */
 .ilc:hover .ilc__body, .ilc:focus-visible .ilc__body, .ilc.is-open .ilc__body { filter: none; }
