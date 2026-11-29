@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { links } from '../data.js';
+import posthog, { isPostHogConfigured } from '../posthog.js';
 
 // Play is still in progress, so its link shows on the local dev server only (see App.jsx).
 const SECTIONS = [
@@ -67,7 +68,15 @@ export default function Nav({ home = '' }) {
             </a>
           ))}
         </nav>
-        <a className="btn-primary nav__cta" href={links.resume} target="_blank" rel="noopener">
+        <a
+          className="btn-primary nav__cta"
+          href={links.resume}
+          target="_blank"
+          rel="noopener"
+          onClick={() => {
+            if (isPostHogConfigured) posthog.capture('resume_opened', { source: 'navigation' });
+          }}
+        >
           Resume
           <ArrowIcon />
         </a>

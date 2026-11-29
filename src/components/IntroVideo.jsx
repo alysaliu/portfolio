@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import posthog, { isPostHogConfigured } from '../posthog.js';
+import { portfolioLogger } from '../posthog-logs.js';
 
 export default function IntroVideo() {
   const videoRef = useRef(null);
@@ -38,8 +40,11 @@ export default function IntroVideo() {
 
   const toggle = () => {
     const video = videoRef.current;
-    if (video.paused) video.play();
-    else video.pause();
+    if (video.paused) {
+      if (isPostHogConfigured) posthog.capture('intro_video_started');
+      portfolioLogger.info('intro video playback requested', { control: 'play' });
+      video.play();
+    } else video.pause();
   };
 
   return (

@@ -1,4 +1,5 @@
 import './CompactCard.css';
+import posthog, { isPostHogConfigured } from '../../posthog.js';
 
 /**
  * Shorter case study card (600×270) with a screenshot on the right. The title and
@@ -18,7 +19,14 @@ export default function CompactCard({
   className = '',
 }) {
   return (
-    <a href={href} className={`cc cc--${variant} ${className}`} aria-label={`${title} case study`}>
+    <a
+      href={href}
+      className={`cc cc--${variant} ${className}`}
+      aria-label={`${title} case study`}
+      onClick={() => {
+        if (isPostHogConfigured) posthog.capture('case_study_opened', { case_study: href });
+      }}
+    >
       <div className="cc__body">
         {image && (
           <div className={`cc__shot${flush ? ' cc__shot--flush' : ''}${peek ? ' cc__shot--peek' : ''}`}>
