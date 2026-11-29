@@ -1,0 +1,111 @@
+/* Instant Ledger case study. Builds on RhythmPage.css (.rcs tokens, layout, type);
+   values follow instant-ledger-handoff/design-source/Main.dc.html. */
+
+.il-mono-sm { font-size: 10px; }
+
+/* Media: 1px #D5D8DC outline on white, per the handoff */
+.il-frame { border-radius: 14px; overflow: hidden; border: 1px solid var(--rcs-border); background: #fff; }
+.il-frame img,
+.il-frame video { display: block; width: 100%; height: auto; }
+.il-hero { margin-top: 40px; }
+.il-media { display: flex; flex-direction: column; gap: 10px; }
+.il-stack { display: flex; flex-direction: column; gap: 28px; }
+.il-group { display: flex; flex-direction: column; gap: 12px; padding-top: 8px; }
+
+/* Insight cards (goals, jobs to be done, results) */
+.il-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.il .rcs-finding__title { line-height: 1.5; }
+
+/* Tinted callouts: north star, trust */
+.il-callout { display: flex; flex-direction: column; gap: 10px; padding: 28px 32px; border-radius: 14px; background: var(--rcs-tint); }
+.il-callout .rcs-mono { color: var(--rcs-accent-hover); }
+.il-callout__text { font-family: var(--serif); font-size: 30px; font-weight: 400; letter-spacing: -0.04em; line-height: 1.2; color: var(--rcs-ink); }
+
+.il-list { display: flex; flex-direction: column; gap: 8px; padding-left: 20px; }
+
+/* Settlement diagram */
+.il-settle { display: flex; flex-direction: column; gap: 18px; padding: 28px; border-radius: 14px; background: var(--rcs-surface); }
+.il-settle__chart { display: flex; flex-direction: column; gap: 10px; }
+.il-settle__head { display: flex; justify-content: space-between; align-items: baseline; }
+.il-settle__title { font-family: var(--serif); font-size: 24px; font-weight: 500; letter-spacing: -0.04em; color: var(--rcs-ink); }
+.il-settle__bar { display: flex; height: 112px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(15, 27, 38, 0.12); }
+.il-settle__bar > div { flex-grow: 0; flex-shrink: 0; min-width: 0; display: flex; align-items: flex-end; padding: 14px 12px; }
+.il-settle__bar span { font-size: 13px; font-weight: 400; line-height: 1.3; }
+.il-settle__bracket { display: flex; }
+.il-settle__bracket > div { flex-grow: 0; flex-shrink: 0; }
+.il-settle__brace { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.il-settle__brace > div { width: 100%; height: 10px; border: 1.5px solid var(--rcs-accent); border-top: 0; border-radius: 0 0 6px 6px; }
+.il-settle__brace .rcs-mono { color: var(--rcs-accent); text-align: center; }
+.il-settle__legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px 48px; margin-top: 18px; }
+.il-settle__legend > div { display: flex; gap: 12px; align-items: flex-start; }
+.il-settle__legend > div > span { width: 14px; height: 14px; flex: none; margin-top: 4px; border-radius: 4px; border: 1px solid rgba(15, 27, 38, 0.12); }
+.il-settle__legend > div > div { display: flex; flex-direction: column; gap: 2px; }
+.il-settle__name { font-size: 15px; font-weight: 400; color: var(--rcs-ink); }
+.il-settle__desc { font-size: 13px; font-weight: 300; line-height: 1.5; color: var(--rcs-body); }
+
+/* Competitor frames (HTML recreations with generic data) */
+.il-comp { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.il-comp__frame { height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 24px; border-radius: 14px; background: var(--rcs-surface); }
+.il-comp__cap { display: flex; flex-direction: column; gap: 4px; }
+.il-comp__title { font-size: 15px; font-weight: 400; color: var(--rcs-ink); }
+.il-comp__cap .rcs-mono { font-size: 10px; color: var(--rcs-muted); }
+.il-comp-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; align-items: stretch; }
+
+.il-tiles { display: flex; flex-wrap: wrap; gap: 12px; }
+.il-tile { flex: 1 1 120px; display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #fff; border: 1px solid var(--rcs-border); border-radius: 12px; }
+.il-tile__icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+.il-tile__label { font-size: 13px; font-weight: 300; color: var(--rcs-muted); }
+.il-tile__value { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; color: var(--rcs-ink); }
+
+.il-doc { display: flex; flex-direction: column; gap: 2px; padding: 12px; background: #fff; border: 1px solid var(--rcs-border); border-radius: 10px; box-shadow: 0 10px 24px rgba(15, 27, 38, 0.12); }
+.il-doc__head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; margin-bottom: 6px; border-bottom: 1px solid var(--rcs-line); }
+.il-doc__head > span:first-child { font-size: 10px; font-weight: 400; color: var(--rcs-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.il-doc__head .rcs-mono { font-size: 9px; color: var(--rcs-muted); }
+.il-doc__line { height: 6px; margin: 4px 0; border-radius: 3px; background: #e2e6ea; }
+.il-doc__hit { display: flex; justify-content: space-between; gap: 8px; margin: 10px 0; padding: 4px 6px; border-radius: 3px; background: #fff1b8; outline: 1.5px solid #e2b33c; }
+.il-doc__hit span { font-size: 10px; font-weight: 400; color: var(--rcs-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.il-doc__hit span:last-child { font-weight: 600; }
+
+.il-bills { background: #fff; border: 1px solid var(--rcs-border); border-radius: 10px; overflow: hidden; }
+.il-bills__row { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--rcs-line); }
+.il-bills__row:last-child { border-bottom: 0; }
+.il-bills__row--head { padding: 8px 12px; border-bottom-color: var(--rcs-border); }
+.il-bills__row--head .rcs-mono { font-size: 9px; color: var(--rcs-muted); }
+.il-bills__row > span:not(.il-toggle):not(.rcs-mono) { font-size: 12px; font-weight: 400; color: var(--rcs-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.il-bills__row.is-off > span:not(.il-toggle) { color: var(--rcs-muted); }
+.il-bills__row.is-off > span:first-child { font-weight: 300; }
+.il-toggle { display: inline-flex; justify-content: flex-start; align-items: center; width: 40px; height: 22px; padding: 3px; border-radius: 999px; background: #c3cad1; }
+.il-toggle.is-on { justify-content: flex-end; background: var(--rcs-accent); }
+.il-toggle > span { width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(15, 27, 38, 0.25); }
+
+.il-results-label { margin: 8px 0 -10px; }
+
+/* Rebrand note above Decisions */
+.il-note { display: flex; flex-direction: column; gap: 4px; margin-bottom: 26px; padding: 18px 22px; border-radius: 14px; background: var(--rcs-surface); }
+.il-note .rcs-mono { margin-bottom: 8px; }
+.il-note p:last-child { font-size: 15px; font-weight: 300; line-height: 1.6; color: var(--rcs-ink); }
+
+/* Impact: solid accent block (no gradient), per the handoff. All text is pure white and the
+   inner panels darken the blue rather than lighten it, so small text passes AA (white on
+   #0078BD is 4.75:1; on the panels about 5.6:1). */
+.rcs-impact.il-impact { background: var(--rcs-accent); box-shadow: none; }
+.il-impact .rcs-impact__eyebrow,
+.il-impact .rcs-outcome .rcs-mono,
+.il-impact .rcs-outcome__note { color: #fff; }
+.il-impact .rcs-outcome { background: rgba(15, 27, 38, 0.12); border-color: rgba(255, 255, 255, 0.28); }
+.il-turnaround { display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: 18px; background: rgba(15, 27, 38, 0.12); border: 1px solid rgba(255, 255, 255, 0.22); }
+.il-turnaround > div { display: grid; grid-template-columns: 70px 1fr; gap: 14px; align-items: center; }
+.il-turnaround .rcs-mono { font-size: 10px; color: #fff; }
+.il-turnaround > div > div { display: flex; align-items: center; gap: 12px; font-size: 15px; color: #fff; white-space: nowrap; }
+.il-turnaround__bar { display: block; flex: none; height: 14px; border-radius: 999px; background: #fff; }
+.il-impact__foot { font-size: 14px; font-weight: 300; line-height: 1.6; color: #fff; }
+.il-impact__foot > span { font-weight: 400; color: #fff; }
+
+@media (max-width: 760px) {
+  .il-callout { padding: 22px 20px; }
+  .il-callout__text { font-size: 24px; }
+  .il-settle { padding: 20px 16px; }
+  .il-settle__bar span { font-size: 11px; }
+  .il-settle__bar > div { padding: 10px 6px; }
+  .il-comp__frame { padding: 16px; }
+}

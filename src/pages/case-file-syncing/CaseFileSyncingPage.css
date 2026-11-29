@@ -1,0 +1,4 @@
+/* Case file syncing case study. Builds on RhythmPage.css and InstantLedgerPage.css. */
+
+/* Screenshots that are already a card (own border and corners) sit inset in the frame */
+.cfs-frame--inset { padding: 16px 24px; background: #fff; }

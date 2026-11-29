@@ -29,8 +29,8 @@ function useCurrentSection() {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= line) idx = i;
       });
-      // At the very bottom, the last section counts as current
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      // At the very bottom, the last section counts as current (only on the page that has these sections)
+      if (document.getElementById(SECTIONS[0].id) && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
         idx = SECTIONS.length - 1;
       }
       setCurrent(idx);
@@ -50,18 +50,18 @@ function useCurrentSection() {
   return current;
 }
 
-export default function Nav() {
+export default function Nav({ home = '' }) {
   const current = useCurrentSection();
 
   return (
     <header className="nav">
-      <a href="#" className="nav__logo" aria-label="Home">
+      <a href={home || '#'} className="nav__logo" aria-label="Home">
         <img src="assets/signature.png" alt="Alysa Liu signature" />
       </a>
       <div className="nav__right">
         <nav className="pill">
           {SECTIONS.map(({ id, label }, i) => (
-            <a key={id} href={`#${id}`} className={i === current ? 'is-current' : undefined}>
+            <a key={id} href={`${home}#${id}`} className={i === current ? 'is-current' : undefined}>
               {label}
             </a>
           ))}

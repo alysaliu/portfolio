@@ -1,10 +1,25 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
+import RhythmPage from './pages/rhythm/RhythmPage.jsx';
+import InstantLedgerPage from './pages/instant-ledger/InstantLedgerPage.jsx';
+import CaseFileSyncingPage from './pages/case-file-syncing/CaseFileSyncingPage.jsx';
+import CaseAgentPage from './pages/case-agent/CaseAgentPage.jsx';
+import MastercardConnectPage from './pages/mastercard-connect/MastercardConnectPage.jsx';
 import './index.css';
+
+// Case study pages, picked by path; no router library.
+const PAGES = { rhythm: RhythmPage, 'instant-ledger': InstantLedgerPage, 'case-file-syncing': CaseFileSyncingPage, 'case-agent': CaseAgentPage, 'mastercard-connect': MastercardConnectPage };
+
+// "/rhythm/" becomes "/rhythm" so relative asset paths (assets/...) still resolve.
+const { pathname, search, hash } = window.location;
+const path = pathname.replace(/\/+$/, '');
+const slug = path.split('/').pop();
+if (PAGES[slug] && pathname !== path) window.history.replaceState(null, '', path + search + hash);
+const Page = PAGES[slug] ?? App;
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <Page />
   </StrictMode>
 );

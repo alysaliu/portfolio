@@ -13,7 +13,7 @@ export const experience = [
 export const works = [
   {
     card: 'ledger',
-    href: '#',
+    href: 'instant-ledger',
     title: 'Instant Ledger',
     company: 'Supio',
     year: '2025–2026',
@@ -21,7 +21,7 @@ export const works = [
   },
   {
     card: 'rhythm',
-    href: '#',
+    href: 'rhythm',
     title: 'Rhythm',
     company: 'Salesloft',
     year: '2024–2025',
@@ -29,7 +29,7 @@ export const works = [
   },
   {
     card: 'case-file-syncing',
-    href: '#',
+    href: 'case-file-syncing',
     title: 'Case file syncing',
     company: 'Supio',
     year: '2026',
@@ -39,8 +39,8 @@ export const works = [
   {
     card: 'compact',
     id: 'ai',
-    href: '#',
-    title: 'How I work with AI',
+    href: 'case-agent',
+    title: 'Case Agent: Designing for and with AI',
     company: 'Supio',
     year: '2026',
     roles: 'Product Design, Data analysis, Design Engineering',
@@ -52,7 +52,7 @@ export const works = [
   {
     card: 'compact',
     id: 'portal',
-    href: '#',
+    href: 'mastercard-connect',
     title: 'Connect Portal',
     company: 'Mastercard (Contract)',
     year: '2022',
@@ -62,6 +62,28 @@ export const works = [
     variant: 'light',
     peek: true, // top-left corner shows; runs off the right and bottom edges
   },
+];
+
+// Testimonials below Selected works. Leave an entry as {} to show an empty placeholder.
+// Example: { quote: 'Alysa made our hardest workflow feel simple.', name: 'Jane Doe', role: 'VP of Product, Supio' }
+export const testimonials = [
+  {
+    quote: 'Alysa is a talented, thoughtful product designer with strong product sense who truly understands what matters. She has independently driven vision work that redefined the product roadmap and modeled new paradigms to align with customers’ mental models. She’s a systems thinker, and it’s been an incredible privilege to watch her grow her skills from her internship through evolving into the designer she is today.',
+    name: 'Taylor',
+    role: 'Head of Product, Supio · Former VP of Design, Salesloft',
+  },
+  {
+    // A list of strings shows as separate paragraphs.
+    quote: [
+      'Alysa is an excellent, thoughtful designer, and someone I really enjoyed having on the team. She brought endless positive energy to the office and was always happy to step into whatever the team needed, whether that meant leading a project end to end, co-designing, or supporting someone else.',
+      'We worked on complicated problems, and I could always trust Alysa to quickly learn unfamiliar spaces and design effectively for them. Throughout her design process, she brought in user feedback to guide and improve her work.',
+      'Something I particularly appreciated about Alysa was how often she would wander the office with her laptop open, seeking feedback from her peers. She genuinely valued others’ perspectives, and I could see their feedback reflected in her work afterward. When she disagreed, she followed up with questions to better understand the other person’s thinking. She also gave thoughtful, useful feedback on others’ designs. She’s an A++ collaborator.',
+      'I would happily work with Alysa again. She brings care to both the work and the people around her, and I would trust her to take ownership of any project.',
+    ],
+    name: 'Ryan Furuyama',
+    role: 'Design Manager, Supio',
+  },
+  {},
 ];
 
 // Leave `image` out for an empty placeholder card.

@@ -1,0 +1,128 @@
+<!-- Ported from instant-ledger-handoff/design-source/DuplicatesAlert.dc.html (scene markup only). -->
+
+<div class="ila-scene">
+
+<div class="ila-hdr">
+<div class="ila-alert">
+<div role="alert" style="box-sizing: border-box; height: 48px; display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; column-gap: 10.5px; padding: 0 10.5px 0 12.25px; border: 1px solid #bae6fd; border-radius: 10px; background: #f0f9ff">
+<svg width="17.5" height="17.5" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg>
+<div style="font-size: 12.25px; line-height: 1.5; letter-spacing: -0.003em; color: #0369a1">3 duplicates detected</div>
+<button class="ila-view" data-view style="height: 28px; padding: 0 8.75px; border-radius: 10px; border: 1px solid #c7c2b6; background: #ffffff; font-family: inherit; font-size: 12.25px; font-weight: 500; line-height: 1; color: #181613">View</button>
+<button aria-label="Dismiss" style="width: 21px; height: 21px; padding: 0; border: 0; background: transparent; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; color: #6b6860"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 7px; height: 28px">
+<button class="ila-ft" style="display: inline-flex; align-items: center; height: 28px; gap: 5.25px; padding: 0 8.75px; border: 0; border-radius: 8px; background: transparent; font-family: inherit; font-size: 12.25px; color: #6b6860"><svg width="12.25" height="12.25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h4"></path><path d="M10 8h4"></path><path d="M14 21v-3a2 2 0 0 0-4 0v3"></path><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path></svg>Facility<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity: 0.6"><path d="m6 9 6 6 6-6"></path></svg></button>
+<button class="ila-ft" style="display: inline-flex; align-items: center; height: 28px; gap: 5.25px; padding: 0 8.75px; border: 0; border-radius: 8px; background: transparent; font-family: inherit; font-size: 12.25px; color: #6b6860"><svg width="12.25" height="12.25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg>Date<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity: 0.6"><path d="m6 9 6 6 6-6"></path></svg></button>
+<button class="ila-ft" style="display: inline-flex; align-items: center; height: 28px; gap: 5.25px; padding: 0 8.75px; border: 0; border-radius: 8px; background: transparent; font-family: inherit; font-size: 12.25px; color: #6b6860"><svg width="12.25" height="12.25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>Source<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity: 0.6"><path d="m6 9 6 6 6-6"></path></svg></button>
+<button class="ila-ft ila-rel" style="display: inline-flex; align-items: center; height: 28px; gap: 5.25px; padding: 0 8.75px; border: 0; border-radius: 8px; background: transparent; font-family: inherit; font-size: 12.25px; color: #6b6860"><svg width="12.25" height="12.25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"></path><path d="M15 7h2a5 5 0 1 1 0 10h-2"></path><line x1="8" x2="16" y1="12" y2="12"></line></svg>Relation<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity: 0.6"><path d="m6 9 6 6 6-6"></path></svg></button>
+<span style="margin-left: auto"></span>
+<button class="ila-ft ila-dupt" style="display: inline-flex; align-items: center; height: 28px; padding: 0 8.75px; border: 0; border-radius: 8px; background: transparent; font-family: inherit; font-size: 12.25px; color: #6b6860">
+<span class="ila-swap">
+<span class="ila-sa" style="display: inline-flex; align-items: center; gap: 5.25px"><svg width="12.25" height="12.25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"></path><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"></path><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"></path><path d="m2 2 20 20"></path></svg>Show duplicates</span>
+<span class="ila-sb" style="display: inline-flex; align-items: center; gap: 5.25px"><svg width="12.25" height="12.25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg>Hide duplicates</span>
+</span>
+</button>
+</div>
+</div>
+
+<div class="ila-card">
+<div style="border: 1px solid #c7c2b6; border-radius: 14px; background: #ffffff; overflow: hidden">
+<div style="box-sizing: border-box; height: 68px; display: flex; align-items: center; gap: 10.5px; padding: 0 14px">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b6860" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate(90deg); align-self: flex-start; margin-top: 15px"><path d="m9 18 6-6-6-6"></path></svg>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3.5px">
+<span style="font-size: 15.75px; line-height: 22px; font-weight: 600; color: #181613">Bayview Regional Medical Center</span>
+<span class="ila-swap" style="font-size: 14px; line-height: 21px; color: #6b6860; white-space: nowrap">
+<span class="ila-sa">5 line items · 3/14/2025 – 3/14/2025</span>
+<span class="ila-sb">5 line items · 1 duplicate shown · 3/14/2025 – 3/14/2025</span>
+</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 3.5px">
+<span style="font-size: 15.75px; line-height: 22px; font-weight: 600; color: #2a2824; font-variant-numeric: tabular-nums">$9,075.00</span>
+<span style="font-size: 12.25px; line-height: 17.5px; color: #6b6860">Billed</span>
+</div>
+</div>
+
+<div style="border-top: 1px solid #f3efe3; font-size: 12.25px; line-height: 17.5px">
+<div style="display: flex; align-items: center; height: 35px; background: #f7f6f4; border-bottom: 1px solid #f3efe3; color: #6b6860; font-weight: 500; white-space: nowrap">
+<span style="width: 32px; padding-left: 10.5px; box-sizing: border-box; flex-shrink: 0"><input class="ila-cbx" type="checkbox" aria-label="Select all rows in this facility"></span>
+<span style="width: 34px; flex-shrink: 0"></span>
+<span style="width: 86px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0; display: inline-flex; align-items: center; gap: 3.5px; color: #181613">Date<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></span>
+<span style="width: 96px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0; display: inline-flex; align-items: center; gap: 3.5px">Billed<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#87837a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"></path><path d="M17 20V4"></path><path d="m3 8 4-4 4 4"></path><path d="M7 4v16"></path></svg></span>
+<span style="flex: 1; min-width: 0; padding: 0 10.5px">Description</span>
+<span style="width: 96px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0">CPT</span>
+<span style="width: 52px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0">Source</span>
+</div>
+
+<div style="display: flex; align-items: center; height: 42px; border-bottom: 1px solid #f3efe3; white-space: nowrap; background: #ffffff">
+<span style="width: 32px; padding-left: 10.5px; box-sizing: border-box; flex-shrink: 0"><input class="ila-cbx" type="checkbox" aria-label="Select row"></span>
+<span style="width: 34px; padding-left: 4px; box-sizing: border-box; flex-shrink: 0; color: #87837a"><svg width="15.75" height="15.75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="m9 18 6-6-6-6"></path></svg></span>
+<span style="width: 86px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0">3/14/2025</span>
+<span style="width: 96px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0; font-variant-numeric: tabular-nums">$3,850.00</span>
+<span style="flex: 1; min-width: 0; padding: 0 10.5px; overflow: hidden; text-overflow: ellipsis">Emergency dept visit, high severity</span>
+<span style="width: 96px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0">99285</span>
+<span style="width: 52px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0; color: #45433c"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></span>
+</div>
+
+<div class="ila-grp" style="display: flex; align-items: center; height: 42px; border-bottom: 1px solid #f3efe3; white-space: nowrap; background: #ffffff">
+<span style="width: 32px; padding-left: 10.5px; box-sizing: border-box; flex-shrink: 0"><input class="ila-cbx" type="checkbox" aria-label="Select row"></span>
+<span style="width: 34px; padding-left: 4px; box-sizing: border-box; flex-shrink: 0; color: #87837a"><svg width="15.75" height="15.75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="m9 18 6-6-6-6"></path></svg></span>
+<span style="width: 86px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0">3/14/2025</span>
+<span style="width: 96px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0; font-variant-numeric: tabular-nums">$410.00</span>
+<span style="flex: 1; min-width: 0; padding: 0 10.5px; display: flex; align-items: center; overflow: hidden"><span class="ila-bpop"><span style="display: inline-flex; align-items: center; border: 1px solid #c7c2b6; border-radius: 8px; padding: 0.875px 5.6px; font-size: 9.625px; line-height: 1.2; font-weight: 500; margin-right: 5.25px; background: #ffffff; color: #45433c">Original</span></span><span style="overflow: hidden; text-overflow: ellipsis">Chest X-ray, 2 views</span></span>
+<span style="width: 96px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0">71046</span>
+<span style="width: 52px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0; color: #45433c"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></span>
+</div>
+
+<div class="ila-reveal">
+<div class="ila-tr" style="display: flex; align-items: center; height: 42px; box-sizing: border-box; border-bottom: 1px solid #f3efe3; white-space: nowrap; background: #f6f5f2">
+<span style="width: 32px; padding-left: 10.5px; box-sizing: border-box; flex-shrink: 0"><input class="ila-cbx" type="checkbox" aria-label="Select row"></span>
+<span style="width: 34px; padding-left: 4px; box-sizing: border-box; flex-shrink: 0; color: #87837a"><svg width="15.75" height="15.75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="m9 18 6-6-6-6"></path></svg></span>
+<span style="width: 86px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0; color: #6b6860">3/14/2025</span>
+<span style="width: 96px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0; font-variant-numeric: tabular-nums; color: #6b6860">$410.00</span>
+<span style="flex: 1; min-width: 0; padding: 0 10.5px; display: flex; align-items: center; overflow: hidden"><span class="ila-bpop"><span style="display: inline-flex; align-items: center; border: 1px solid #f0d48a; border-radius: 8px; padding: 0.875px 5.6px; font-size: 9.625px; line-height: 1.2; font-weight: 500; margin-right: 5.25px; background: #fdf3d4; color: #94480a">Duplicate</span></span><span style="overflow: hidden; text-overflow: ellipsis">Chest X-ray, 2 views</span></span>
+<span style="width: 96px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0; color: #6b6860">71046</span>
+<span style="width: 52px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0; color: #45433c"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></span>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; height: 42px; border-bottom: 1px solid #f3efe3; white-space: nowrap; background: #ffffff">
+<span style="width: 32px; padding-left: 10.5px; box-sizing: border-box; flex-shrink: 0"><input class="ila-cbx" type="checkbox" aria-label="Select row"></span>
+<span style="width: 34px; padding-left: 4px; box-sizing: border-box; flex-shrink: 0; color: #87837a"><svg width="15.75" height="15.75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="m9 18 6-6-6-6"></path></svg></span>
+<span style="width: 86px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0">3/14/2025</span>
+<span style="width: 96px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0; font-variant-numeric: tabular-nums">$2,140.00</span>
+<span style="flex: 1; min-width: 0; padding: 0 10.5px; overflow: hidden; text-overflow: ellipsis">CT head/brain without contrast</span>
+<span style="width: 96px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0">70450</span>
+<span style="width: 52px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0; color: #45433c"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></span>
+</div>
+
+<div style="display: flex; align-items: center; height: 42px; border-bottom: 1px solid #f3efe3; white-space: nowrap; background: #ffffff">
+<span style="width: 32px; padding-left: 10.5px; box-sizing: border-box; flex-shrink: 0"><input class="ila-cbx" type="checkbox" aria-label="Select row"></span>
+<span style="width: 34px; padding-left: 4px; box-sizing: border-box; flex-shrink: 0; color: #87837a"><svg width="15.75" height="15.75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="m9 18 6-6-6-6"></path></svg></span>
+<span style="width: 86px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0">3/14/2025</span>
+<span style="width: 96px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0; font-variant-numeric: tabular-nums">$2,380.00</span>
+<span style="flex: 1; min-width: 0; padding: 0 10.5px; overflow: hidden; text-overflow: ellipsis">CT cervical spine without contrast</span>
+<span style="width: 96px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0">72125</span>
+<span style="width: 52px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0; color: #45433c"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></span>
+</div>
+
+<div style="display: flex; align-items: center; height: 42px; white-space: nowrap; background: #ffffff">
+<span style="width: 32px; padding-left: 10.5px; box-sizing: border-box; flex-shrink: 0"><input class="ila-cbx" type="checkbox" aria-label="Select row"></span>
+<span style="width: 34px; padding-left: 4px; box-sizing: border-box; flex-shrink: 0; color: #87837a"><svg width="15.75" height="15.75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="m9 18 6-6-6-6"></path></svg></span>
+<span style="width: 86px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0">3/14/2025</span>
+<span style="width: 96px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0; font-variant-numeric: tabular-nums">$295.00</span>
+<span style="flex: 1; min-width: 0; padding: 0 10.5px; overflow: hidden; text-overflow: ellipsis">IV push, single drug</span>
+<span style="width: 96px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0">96374</span>
+<span style="width: 52px; padding: 0 10.5px; box-sizing: border-box; flex-shrink: 0; color: #45433c"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="ila-cursor" aria-hidden="true">
+<span class="ila-ripple"></span>
+<svg class="ila-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2 L4 19.2 L8.6 14.9 L11.7 21.7 L14.4 20.5 L11.3 13.8 L17.4 13.6 Z" fill="#141413" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"></path></svg>
+</div>
+
+</div>

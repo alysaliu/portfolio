@@ -1,0 +1,52 @@
+/* Decision 03 alert mocks, copied from instant-ledger-handoff/assets/alerts.css. Geist is Supio's product font, used only inside these mocks. */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap');
+.ila-root{position:relative;width:100%;aspect-ratio:7/3;overflow:hidden;background:#ffffff;font-family:"Geist",system-ui,sans-serif;color:#181613;-webkit-font-smoothing:antialiased}
+.ila{position:absolute;left:0;top:0;width:700px;height:300px;transform:scale(var(--ila-s,2));transform-origin:0 0;overflow:hidden;background:#ffffff}
+.ila .ila-scene{position:absolute;inset:0;transition:opacity 320ms ease}
+.ila.fading .ila-scene{opacity:0}
+.ila.instant,.ila.instant *{transition:none !important;animation:none !important}
+.ila .ila-hdr{position:absolute;left:0;right:0;top:0;z-index:2;background:#ffffff;padding:14px 20px 8px;display:flex;flex-direction:column}
+.ila .ila-alert{height:48px;margin-bottom:10px;overflow:hidden;transform-origin:50% 0;transition:height 440ms cubic-bezier(.4,0,.2,1),margin 440ms cubic-bezier(.4,0,.2,1),opacity 220ms ease,transform 440ms cubic-bezier(.4,0,.2,1)}
+.ila.is-open .ila-alert{height:0;margin-bottom:0;opacity:0;transform:translateY(-6px) scale(.985)}
+.ila .ila-view{transition:background-color 150ms ease,transform 90ms ease}
+.ila.is-hover .ila-view,.ila.is-press .ila-view{background:#eae8e3 !important}
+.ila.is-press .ila-view{transform:translateY(1px)}
+.ila .ila-ft{transition:color 220ms ease,background-color 220ms ease}
+.ila.is-open .ila-rel{color:#181613 !important}
+.ila.is-open .ila-pulse{animation:ila-pulse 1000ms ease 120ms}
+@keyframes ila-pulse{0%{background-color:transparent}30%{background-color:#eae8e3}100%{background-color:transparent}}
+.ila.is-open .ila-dupt{background:#eae8e3 !important;color:#181613 !important}
+.ila .ila-swap{display:grid}
+.ila .ila-swap > .ila-sa,.ila .ila-swap > .ila-sb{grid-area:1/1;transition:opacity 260ms ease 180ms}
+.ila .ila-swap > .ila-sb{opacity:0}
+.ila.is-open .ila-swap > .ila-sa{opacity:0}
+.ila.is-open .ila-swap > .ila-sb{opacity:1}
+.ila .ila-card{position:absolute;left:20px;right:20px;top:0;z-index:1;transform:translateY(108px);transition:transform 440ms cubic-bezier(.4,0,.2,1)}
+.ila.is-open .ila-card{transform:translateY(50px)}
+.ila .ila-reveal{height:0;overflow:hidden;transition:height 460ms cubic-bezier(.2,.7,.2,1) 160ms}
+.ila.is-open .ila-reveal{height:42px}
+.ila.is-open .ila-reveal .ila-tr{animation:ila-flash 1500ms ease-out 260ms both}
+@keyframes ila-flash{0%{background-color:#fdf3d4}100%{background-color:#f6f5f2}}
+.ila .ila-grp{transition:background-color 420ms ease 160ms}
+.ila.is-open .ila-grp{background-color:#f6f5f2 !important}
+.ila .ila-bpop{display:inline-flex;flex-shrink:0;max-width:0;opacity:0;overflow:hidden;transition:max-width 400ms cubic-bezier(.2,.7,.2,1) 280ms,opacity 260ms ease 320ms}
+.ila.is-open .ila-bpop{max-width:90px;opacity:1}
+.ila .ila-seta{height:252px;overflow:hidden;transition:height 440ms cubic-bezier(.4,0,.2,1) 100ms,opacity 220ms ease}
+.ila.is-open .ila-seta{height:0;opacity:0}
+.ila .ila-setb{height:0;overflow:hidden;transition:height 440ms cubic-bezier(.4,0,.2,1) 100ms}
+.ila.is-open .ila-setb{height:84px}
+.ila .ila-setb .ila-tr{opacity:0;transform:translateY(8px);transition:opacity 320ms ease,transform 420ms cubic-bezier(.2,.7,.2,1)}
+.ila.is-open .ila-setb .ila-tr{opacity:1;transform:none;animation:ila-flashr 1500ms ease-out both}
+.ila.is-open .ila-setb .ila-r1{transition-delay:300ms;animation-delay:300ms}
+.ila.is-open .ila-setb .ila-r2{transition-delay:390ms;animation-delay:390ms}
+@keyframes ila-flashr{0%{background-color:#f9efeb}100%{background-color:#f6f5f2}}
+.ila .ila-cursor{position:absolute;left:0;top:0;width:20px;height:20px;z-index:10;pointer-events:none;opacity:0;transform:translate(560px,272px);transition:transform 950ms cubic-bezier(.65,0,.35,1),opacity 260ms ease}
+.ila.cur-on .ila-cursor{opacity:1}
+.ila.pos-target .ila-cursor{transform:translate(var(--tx,610px),var(--ty,37px))}
+.ila.pos-away .ila-cursor{transform:translate(calc(var(--tx,610px) + 26px),calc(var(--ty,37px) + 58px));transition:transform 1100ms cubic-bezier(.2,.7,.2,1),opacity 420ms ease}
+.ila .ila-glyph{display:block;width:20px;height:20px;transform-origin:3px 2px;transition:transform 110ms ease;filter:drop-shadow(0 1px 1.5px rgb(0 0 0 / .28))}
+.ila.is-press .ila-glyph{transform:scale(.86)}
+.ila .ila-ripple{position:absolute;left:3.3px;top:1.7px;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:rgb(20 51 58 / .2);transform:scale(0);opacity:0}
+.ila.is-press .ila-ripple,.ila.is-open .ila-ripple{animation:ila-rip 560ms cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes ila-rip{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.7);opacity:0}}
+.ila .ila-cbx{appearance:none;-webkit-appearance:none;margin:0;width:14px;height:14px;border:1px solid #c7c2b6;border-radius:2px;background:transparent;display:block}

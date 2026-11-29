@@ -1,0 +1,24 @@
+/* Case Agent case study. Builds on RhythmPage.css and InstantLedgerPage.css. */
+
+/* Hero: screenshot inside a light-blue frame */
+.ca-hero { margin-top: 40px; padding: 24px; border-radius: 14px; background: var(--rcs-tint); }
+.ca-hero img { display: block; width: 100%; height: auto; border-radius: 8px; }
+
+/* Info panel: gray, label/value pairs */
+.ca-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px 32px; padding: 20px 22px; border-radius: 14px; background: var(--rcs-surface); }
+.ca-panel > div { display: flex; flex-direction: column; gap: 6px; }
+.ca-panel p:last-child { font-size: 15px; font-weight: 300; line-height: 1.6; color: var(--rcs-ink); }
+
+/* Sorting fixes: gray panel holding two white cards */
+.ca-sort { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; padding: 16px; border-radius: 14px; background: var(--rcs-surface); }
+.ca-sort__card { display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: 12px; background: #fff; border: 1px solid var(--rcs-border); }
+.ca-sort__label { color: var(--rcs-muted); }
+.ca-sort__label--blue { color: var(--rcs-accent); }
+.ca-sort__title { font-size: 17px; font-weight: 400; line-height: 1.5; color: var(--rcs-ink); }
+.ca-sort__body { font-size: 14px; font-weight: 300; line-height: 1.65; color: var(--rcs-body); }
+
+/* Before / after pair: side by side, stacking when narrow */
+.ca-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+
+/* Impact bands sit inside their sections, so they don't need the standalone top margin */
+.rcs-impact.ca-band { margin-top: 18px; }

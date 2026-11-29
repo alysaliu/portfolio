@@ -1,0 +1,29 @@
+/* Mastercard Connect case study. Builds on the Rhythm and Instant Ledger styles. */
+
+/* Research quotes: a blue opening mark beside a serif quote */
+.mc-quote { display: flex; gap: 16px; align-items: flex-start; margin: 8px 0 4px; }
+.mc-quote__mark { flex: none; width: 28px; font-family: var(--serif); font-size: 64px; font-weight: 400; line-height: 0.85; color: var(--rcs-accent); }
+.mc-quote__body { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.mc-quote__text { font-family: var(--serif); font-size: 24px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.25; color: var(--rcs-ink); }
+.mc-quote--large { margin: 16px 0 8px; }
+.mc-quote--large .mc-quote__text { font-size: 30px; }
+
+/* Before / after problem statement, as hairline rows */
+.mc-reframe { display: flex; flex-direction: column; }
+.mc-reframe__row { display: flex; flex-wrap: wrap; gap: 32px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--rcs-line); }
+.mc-reframe__row:last-child { border-bottom: 1px solid var(--rcs-line); }
+.mc-reframe__row .rcs-mono { flex: 0 0 72px; color: var(--rcs-accent); }
+.mc-reframe__text { flex: 1 1 320px; font-family: var(--serif); font-size: 26px; font-weight: 400; letter-spacing: -0.03em; line-height: 1.2; color: var(--rcs-ink); }
+.mc-reframe__row--before .rcs-mono { color: var(--rcs-muted); }
+.mc-reframe__row--before .mc-reframe__text { font-family: var(--sans); font-size: 16px; font-weight: 300; letter-spacing: 0; line-height: 1.55; color: var(--rcs-muted); text-decoration: line-through; }
+
+/* "Also shipped" line under the decisions, indented to the decision text */
+.mc-also { padding-left: 60px; font-size: 14px; font-weight: 300; line-height: 1.65; color: var(--rcs-body); }
+
+/* Outcome band opens its section */
+.rcs-impact.il-impact.mc-band { margin-top: 0; }
+
+@media (max-width: 760px) {
+  .mc-quote__text, .mc-quote--large .mc-quote__text { font-size: 22px; }
+  .mc-also { padding-left: 40px; }
+}
