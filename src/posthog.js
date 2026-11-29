@@ -2,7 +2,13 @@ import posthog from 'posthog-js';
 
 const posthogKey = import.meta.env.VITE_POSTHOG_KEY;
 const posthogHost = import.meta.env.VITE_POSTHOG_HOST;
-export const isPostHogConfigured = Boolean(posthogKey && posthogHost);
+
+// Only real visitors count: production builds served from the live domain. Local dev,
+// `vite preview` and Vercel preview URLs never send anything.
+const LIVE_HOSTS = ['alysaliu.design', 'www.alysaliu.design'];
+const isLiveSite = import.meta.env.PROD && LIVE_HOSTS.includes(window.location.hostname);
+
+export const isPostHogConfigured = Boolean(posthogKey && posthogHost && isLiveSite);
 
 if (isPostHogConfigured) {
   posthog.init(posthogKey, {
@@ -18,14 +24,12 @@ if (isPostHogConfigured) {
       capture_console_errors: false,
     },
   });
-} else if (import.meta.env.DEV) {
-  if (!posthogKey) {
-    console.error('VITE_POSTHOG_KEY variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once VITE_POSTHOG_KEY is configured');
-  }
 
-  if (!posthogHost) {
-    console.error('VITE_POSTHOG_HOST variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once VITE_POSTHOG_HOST is configured');
-  }
+  // Exclude your own browser on the live site: visit any page with ?internal=1 once
+  // (remembered on that browser), or ?internal=0 to start counting again.
+  const internal = new URLSearchParams(window.location.search).get('internal');
+  if (internal === '1') posthog.opt_out_capturing();
+  if (internal === '0') posthog.opt_in_capturing();
 }
 
 export default posthog;

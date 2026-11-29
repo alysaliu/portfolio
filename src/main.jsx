@@ -1,4 +1,4 @@
-import { StrictMode } from 'react';
+import { StrictMode, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import RhythmPage from './pages/rhythm/RhythmPage.jsx';
@@ -8,6 +8,7 @@ import CaseAgentPage from './pages/case-agent/CaseAgentPage.jsx';
 import MastercardConnectPage from './pages/mastercard-connect/MastercardConnectPage.jsx';
 import './posthog.js';
 import { portfolioLogger } from './posthog-logs.js';
+import { trackCaseStudy } from './tracking.js';
 import './index.css';
 
 // Case study pages, picked by path; no router library.
@@ -22,8 +23,15 @@ const Page = PAGES[slug] ?? App;
 
 portfolioLogger.info('portfolio page rendered', { page: PAGES[slug] ? slug : 'home' });
 
+// Runs after the case study has rendered, so its sections are in the DOM.
+function CaseStudyTracking({ slug }) {
+  useEffect(() => trackCaseStudy(slug), [slug]);
+  return null;
+}
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Page />
+    {PAGES[slug] && <CaseStudyTracking slug={slug} />}
   </StrictMode>
 );

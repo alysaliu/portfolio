@@ -126,6 +126,6 @@ export const history = [
 
 export const links = {
   email: 'alysaluu@gmail.com',
-  linkedin: '#', // TODO: add LinkedIn URL
+  linkedin: 'https://www.linkedin.com/in/alysaluu/',
   resume: 'https://docs.google.com/document/d/1swrk6VFs6khBz64efIWvA_KJXI7IDChN/edit?usp=sharing&ouid=111129588506208487840&rtpof=true&sd=true',
 };

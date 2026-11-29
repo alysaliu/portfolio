@@ -15,7 +15,15 @@ export default function Contact() {
         }}
       >{links.email}</a>
       <div className="contact__links">
-        <a className="pill" href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a
+          className="pill"
+          href={links.linkedin}
+          target="_blank"
+          rel="noopener"
+          onClick={() => {
+            if (isPostHogConfigured) posthog.capture('linkedin_opened', { source: 'contact' });
+          }}
+        >LinkedIn</a>
         <a
           className="pill"
           href={links.resume}
