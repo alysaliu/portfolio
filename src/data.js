@@ -99,7 +99,7 @@ export const polaroids = [
   { image: 'assets/about/painting.jpg?v=3', alt: 'Watercolor still life of a pumpkin on a box', position: '50% 50%' },
   { image: 'assets/about/hero.jpg?v=2', alt: 'Alysa smiling at a restaurant table', position: '50% 30%' },
   { image: 'assets/about/photography.jpg?v=3', alt: 'Golden Gate Bridge at a pink sunset, reflected in tide pools on the beach', position: '50% 38%' },
-  {},
+  { image: 'assets/about/reading.jpg', alt: 'Cover of the novel American Hagwon by Min Jin Lee: an orange pencil and its shaving on a black background', position: '50% 45%' },
 ];
 
 // Experience + Education lists at the bottom of About.
