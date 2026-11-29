@@ -1,4 +1,5 @@
 import './CaseFileSyncingCard.css';
+import posthog, { isPostHogConfigured } from '../../posthog.js';
 
 /**
  * Case file syncing card (600×440).
@@ -12,7 +13,14 @@ export default function CaseFileSyncingCard({
   screenshot = 'assets/work/case-file-syncing-screen.png',
 }) {
   return (
-    <a href={href} className={`cfc${open ? ' is-open' : ''}`} aria-label="Case file syncing case study">
+    <a
+      href={href}
+      className={`cfc${open ? ' is-open' : ''}`}
+      aria-label="Case file syncing case study"
+      onClick={() => {
+        if (isPostHogConfigured) posthog.capture('case_study_opened', { case_study: 'case-file-syncing' });
+      }}
+    >
       <div className="cfc__body">
         <div className="cfc__shot">
           <img

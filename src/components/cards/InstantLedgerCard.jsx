@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import './InstantLedgerCard.css';
+import posthog, { isPostHogConfigured } from '../../posthog.js';
 
 const PROMPT = 'Build my damages ledger.';
 const TYPE_DELAY_MS = 300; // let the prompt card slide in first
@@ -56,6 +57,9 @@ export default function InstantLedgerCard({
       onMouseLeave={off}
       onFocus={on}
       onBlur={off}
+      onClick={() => {
+        if (isPostHogConfigured) posthog.capture('case_study_opened', { case_study: 'instant-ledger' });
+      }}
     >
       <div className="ilc__body">
         <div className="ilc__shot">

@@ -1,4 +1,5 @@
 import './RhythmCard.css';
+import posthog, { isPostHogConfigured } from '../../posthog.js';
 
 const AES = [
   { initials: 'J',  name: 'Jane',   action: 'called Adidas',            color: '#6D28D9', pos: 'rc__toast--1' },
@@ -17,7 +18,14 @@ export default function RhythmCard({
   screenshot = 'assets/work/rhythm.jpg',
 }) {
   return (
-    <a href={href} className={`rc${open ? ' is-open' : ''}`} aria-label="Rhythm case study">
+    <a
+      href={href}
+      className={`rc${open ? ' is-open' : ''}`}
+      aria-label="Rhythm case study"
+      onClick={() => {
+        if (isPostHogConfigured) posthog.capture('case_study_opened', { case_study: 'rhythm' });
+      }}
+    >
       <div className="rc__body">
         <div className="rc__shot">
           <img
