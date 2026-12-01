@@ -9,6 +9,7 @@ import MastercardConnectPage from './pages/mastercard-connect/MastercardConnectP
 import './posthog.js';
 import { portfolioLogger } from './posthog-logs.js';
 import { trackCaseStudy } from './tracking.js';
+import { revealOnScroll } from './reveal.js';
 import './index.css';
 
 // Case study pages, picked by path; no router library.
@@ -29,9 +30,16 @@ function CaseStudyTracking({ slug }) {
   return null;
 }
 
+// Fades page blocks in as they scroll into view (after the page has rendered)
+function Reveal() {
+  useEffect(() => revealOnScroll(), []);
+  return null;
+}
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Page />
+    <Reveal />
     {PAGES[slug] && <CaseStudyTracking slug={slug} />}
   </StrictMode>
 );

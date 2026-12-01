@@ -3,19 +3,20 @@ import posthog, { isPostHogConfigured } from '../../posthog.js';
 
 /**
  * Case file syncing card (600×440).
- * Rest: grayscale. Hover / keyboard focus: color returns, the sync status bar pops
+ * Rest: grayscale. Scrolled into view (`inView`): color returns, the sync status bar pops
  * out, a cursor clicks Sync, the icon spins and "1h ago" becomes "just now".
  * The Manage connections screenshot is cropped to the top of the dialog (above Cancel / Save).
  */
 export default function CaseFileSyncingCard({
   href = '#',
   open = false,
+  inView = false,
   screenshot = 'assets/work/case-file-syncing-screen.png',
 }) {
   return (
     <a
       href={href}
-      className={`cfc${open ? ' is-open' : ''}`}
+      className={`cfc${open || inView ? ' is-open' : ''}`}
       aria-label="Case file syncing case study"
       onClick={() => {
         if (isPostHogConfigured) posthog.capture('case_study_opened', { case_study: 'case-file-syncing' });
@@ -24,6 +25,8 @@ export default function CaseFileSyncingCard({
       <div className="cfc__body">
         <div className="cfc__shot">
           <img
+            loading="lazy"
+            decoding="async"
             src={screenshot}
             alt="Manage connections dialog syncing a SmartAdvocate matter and a Box folder to a case"
           />

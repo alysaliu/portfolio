@@ -34,29 +34,23 @@ function useTypedPrompt(active, open) {
 
 /**
  * Instant Ledger case study card (600×440).
- * Rest: grayscale. Hover / keyboard focus: color returns and the prompt callout
- * animate out past the card edges; the prompt types itself out. `open` forces the hover state.
+ * Rest: grayscale. Scrolled into view (`inView`): color returns and the prompt callout
+ * animates out past the card edges; the prompt types itself out. `open` forces the end state.
  */
 export default function InstantLedgerCard({
   href = '#',
   open = false,
-  screenshot = 'assets/work/instant-ledger.jpg',
+  inView = false,
+  screenshot = 'assets/work/instant-ledger-1200.jpg',
 }) {
-  const [active, setActive] = useState(false);
-  const typed = useTypedPrompt(active, open);
+  const typed = useTypedPrompt(inView, open);
   const done = typed >= PROMPT.length;
-  const on = () => setActive(true);
-  const off = () => setActive(false);
 
   return (
     <a
       href={href}
-      className={`ilc${open ? ' is-open' : ''}`}
+      className={`ilc${open || inView ? ' is-open' : ''}`}
       aria-label="Instant Ledger case study"
-      onMouseEnter={on}
-      onMouseLeave={off}
-      onFocus={on}
-      onBlur={off}
       onClick={() => {
         if (isPostHogConfigured) posthog.capture('case_study_opened', { case_study: 'instant-ledger' });
       }}

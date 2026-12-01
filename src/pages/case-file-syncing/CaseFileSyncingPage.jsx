@@ -148,7 +148,7 @@ export default function CaseFileSyncingPage() {
 
   return (
     <>
-      <Nav home="./" />
+      <Nav home="./" sections={SECTIONS} current={current} />
       <div className="rcs il">
         <div className="rcs-layout">
           <nav className="rcs-side" aria-label="Case study sections">

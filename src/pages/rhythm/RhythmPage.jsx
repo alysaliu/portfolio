@@ -238,7 +238,7 @@ export default function RhythmPage() {
 
   return (
     <>
-      <Nav home="./" />
+      <Nav home="./" sections={SECTIONS} current={current} />
       <div className="rcs">
         {lightbox && <Lightbox image={lightbox} onClose={closeLightbox} />}
 

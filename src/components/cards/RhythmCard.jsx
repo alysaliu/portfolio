@@ -9,18 +9,19 @@ const AES = [
 
 /**
  * Rhythm case study card (600×440).
- * Rest: grayscale. Hover / keyboard focus: color returns, then AE avatars pop in
+ * Rest: grayscale. Scrolled into view (`inView`): color returns, then AE avatars pop in
  * one by one and their task text rolls out from behind each avatar.
  */
 export default function RhythmCard({
   href = '#',
   open = false,
-  screenshot = 'assets/work/rhythm.jpg',
+  inView = false,
+  screenshot = 'assets/work/rhythm-1200.jpg',
 }) {
   return (
     <a
       href={href}
-      className={`rc${open ? ' is-open' : ''}`}
+      className={`rc${open || inView ? ' is-open' : ''}`}
       aria-label="Rhythm case study"
       onClick={() => {
         if (isPostHogConfigured) posthog.capture('case_study_opened', { case_study: 'rhythm' });
@@ -29,6 +30,8 @@ export default function RhythmCard({
       <div className="rc__body">
         <div className="rc__shot">
           <img
+            loading="lazy"
+            decoding="async"
             src={screenshot}
             alt="Salesloft Rhythm workspace: welcome tasks, pipeline metrics, an activity leaderboard and a prioritized accounts list"
           />

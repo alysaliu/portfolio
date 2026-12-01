@@ -3,7 +3,7 @@ import { ArrowIcon } from './Nav.jsx';
 
 function History() {
   return history.map(({ title, rows }) => (
-    <div key={title} className="history">
+    <div key={title} id={title.toLowerCase()} className="history">
       <h3 className="serif history__title">{title}</h3>
       <ul className="history__list">
         {rows.map((r) => (
@@ -39,7 +39,7 @@ export default function About() {
         {polaroids.map((p, i) => (
           <figure key={i} className="polaroid">
             <div className="polaroid__photo">
-              {p.image && <img src={p.image} alt={p.alt} style={{ objectPosition: p.position }} />}
+              {p.image && <img src={p.image} alt={p.alt} loading="lazy" decoding="async" style={{ objectPosition: p.position }} />}
             </div>
           </figure>
         ))}

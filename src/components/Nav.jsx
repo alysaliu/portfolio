@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { links } from '../data.js';
 import posthog, { isPostHogConfigured } from '../posthog.js';
 
@@ -52,7 +52,40 @@ function useCurrentSection() {
   return current;
 }
 
-export default function Nav({ home = '' }) {
+// Case study pages: the section you're in, with a dropdown to jump to another.
+function SectionPicker({ sections, current }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onDown = (e) => { if (!ref.current.contains(e.target)) setOpen(false); };
+    const onKey = (e) => { if (e.key === 'Escape') { setOpen(false); ref.current.querySelector('button').focus(); } };
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('pointerdown', onDown); document.removeEventListener('keydown', onKey); };
+  }, [open]);
+
+  return (
+    <div className="nav__sections" ref={ref}>
+      <button type="button" className="nav__section-btn" aria-expanded={open} aria-controls="nav-section-list" onClick={() => setOpen((o) => !o)}>
+        <span className="nav__section-label">{sections[current]?.label}</span>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+      </button>
+      <ul id="nav-section-list" className={`nav__section-list${open ? ' is-open' : ''}`} hidden={!open}>
+        {sections.map(({ id, label }, i) => (
+          <li key={id}>
+            <a href={`#${id}`} className={i === current ? 'is-current' : undefined} aria-current={i === current ? 'location' : undefined} onClick={() => setOpen(false)}>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default function Nav({ home = '', sections, current: sectionIndex }) {
   const current = useCurrentSection();
 
   return (
@@ -60,6 +93,7 @@ export default function Nav({ home = '' }) {
       <a href={home || '#'} className="nav__logo" aria-label="Home">
         <img src="assets/signature.png" alt="Alysa Liu signature" />
       </a>
+      {sections && <SectionPicker sections={sections} current={sectionIndex ?? 0} />}
       <div className="nav__right">
         <nav className="pill">
           {SECTIONS.map(({ id, label }, i) => (

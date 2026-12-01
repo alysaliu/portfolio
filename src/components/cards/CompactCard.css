@@ -36,10 +36,10 @@
 
 
 
-/* Hover / focus */
-.cc:hover .cc__body, .cc:focus-visible .cc__body { filter: none; }
-.cc:hover .cc__shot, .cc:focus-visible .cc__shot { transform: translateY(-4px); }
-.cc:hover .cc__shot--flush, .cc:focus-visible .cc__shot--flush { transform: none; }
+/* In view (or keyboard focus) */
+.cc:focus-visible .cc__body, .cc.is-open .cc__body { filter: none; }
+.cc:focus-visible .cc__shot, .cc.is-open .cc__shot { transform: translateY(-4px); }
+.cc:focus-visible .cc__shot--flush, .cc.is-open .cc__shot--flush { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .cc__shot { transform: none !important; }

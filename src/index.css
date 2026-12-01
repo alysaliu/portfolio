@@ -22,7 +22,8 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; } /* the page never shifts when scrolling is locked */
+html:has(.lightbox[open]) { overflow: hidden; }
 
 body {
   font-family: var(--sans);
@@ -130,58 +131,56 @@ mark {
 
 .logos {
   display: flex;
-  gap: 4px;
-  margin: 32px 0 0 -12px;
+  gap: 16px;
+  margin: 48px 0 0; /* room above for the hover label */
+  padding: 0;
+  list-style: none;
 }
 .logo {
+  position: relative;
+  display: block;
   filter: saturate(0.4);
   opacity: 0.7;
-  will-change: transform, filter; /* keep each logo on its own layer for smooth taps */
+  will-change: transform, filter; /* keep each logo on its own layer for smooth hovers */
   transition:
     transform 0.5s var(--ease-out),
     opacity 0.5s var(--ease-out),
     filter 0.5s var(--ease-out);
 }
 .logo img {
+  display: block;
   width: 88px;
   height: 88px;
   /* extra shadow so white tiles stand out from the white page */
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.12)) drop-shadow(0 0 1px rgba(0, 0, 0, 0.2));
 }
-.logo:hover { filter: saturate(0.8); opacity: 0.9; }
-.logo.is-active { filter: none; opacity: 1; transform: translateY(-4px) scale(1.05); }
-.logos__desc {
-  margin-top: 8px;
-  min-height: 3.25em; /* room for 2 lines so the page doesn't jump */
-  max-width: 520px;
-  transition: opacity 0.25s var(--ease-out), transform 0.35s var(--ease-out);
+.logo:hover, .logo:focus-visible { filter: none; opacity: 1; transform: translateY(-4px) scale(1.05); }
+.logo:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 22px; }
+/* Heads-up label: where the click goes */
+.logo__tip {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #1e1e1ec7;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 400;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out);
 }
-.logos__desc.is-fading { opacity: 0; transform: translateY(4px); transition-duration: 0.18s; }
-.logos__desc.muted { color: var(--muted); }
-
-/* Experience details: "Company | Role" on top, description below */
-.exp__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  color: var(--ink);
-  font-weight: 500;
-}
-.exp__company { font-weight: 600; }
-.exp__company::after {
-  content: "";
-  display: inline-block;
-  width: 1px;
-  height: 1.1em;
-  margin: 0 14px;
-  vertical-align: -0.2em;
-  background: #d4d4d4;
-}
-.exp__desc {
-  display: block;
-  margin-top: 4px;
-  color: #6b6b6b;
-}
+.logo:hover .logo__tip, .logo:focus-visible .logo__tip { opacity: 1; transform: translate(-50%, 0); }
+/* Edge logos: align the label to the outer edge so it never pokes past the screen */
+.logos li:first-child .logo__tip { left: 0; transform: translate(0, 4px); }
+.logos li:last-child .logo__tip { left: auto; right: 0; transform: translate(0, 4px); }
+.logos li:first-child .logo:hover .logo__tip, .logos li:first-child .logo:focus-visible .logo__tip,
+.logos li:last-child .logo:hover .logo__tip, .logos li:last-child .logo:focus-visible .logo__tip { transform: none; }
+/* Land below the sticky nav */
+#experience, #education { scroll-margin-top: 96px; }
 
 .hero__intro {
   display: flex;
@@ -241,7 +240,7 @@ mark {
 /* Sections */
 .section { padding-bottom: 96px; }
 .section h2 { margin-bottom: 24px; }
-#work h2, #play h2, #testimonials h2 { text-align: center; }
+#work h2, #play h2 { text-align: center; }
 
 .placeholder {
   display: block;
@@ -258,40 +257,55 @@ a.placeholder:hover {
    their edges on hover, so the column stays overflow: visible with room around it. */
 .works {
   display: grid;
-  justify-items: center;
-  gap: 48px;
+  grid-template-columns: minmax(0, 600px);
+  justify-content: center;
+  gap: 64px;
   margin: 0 auto;
   padding-top: 12px; /* room for popups above the first card */
 }
 /* Text around each card: title above, roles + company/year below. */
-.work-item { width: 600px; }
-.work-item__title {
-  margin: 0 0 12px;
-  font-size: var(--fs-md);
-  line-height: 30px;
-}
-.work-item__foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  margin-top: 12px;
-}
-.work-item__roles { color: var(--ink); }
-.work-item__org {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
+.work-item { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 20px; }
+.work-item__frame { position: relative; }
+.work-item__scale { width: 600px; transform-origin: top left; }
+.work-item__head { display: flex; flex-direction: column; gap: 8px; }
+.work-item__meta {
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: uppercase;
   color: #555;
 }
-.work-item__year {
-  font-size: var(--fs-sm);
-  line-height: 20px;
-  padding: 3px 12px;
-  border: 1px solid #c8c8c8;
-  border-radius: 999px;
+.work-item__title { margin: 0; font-weight: 200; font-size: var(--fs-xl); line-height: 1.15; letter-spacing: -0.04em; }
+.work-item__desc { margin: 0; max-width: 540px; font-weight: 400; }
+.work-item__quote {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border-radius: 20px;
+  background: #f7f7f5;
 }
+.work-item__quote blockquote { margin: 0; font-weight: 300; }
+.work-item__quote figcaption { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 400; color: #555; }
+.work-item__avatar { flex: none; width: 32px; height: 32px; border-radius: 11px; object-fit: cover; }
+.work-item__quote-name { font-weight: 500; color: var(--ink); }
+.work-item__cta {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.work-item__cta:hover { background: #2a2a2a; color: #fff; }
+.work-item__cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .work { aspect-ratio: 3 / 2; }
 
 /* Featured project cards — same shape as the other .work cards.
@@ -360,30 +374,207 @@ a.placeholder:hover {
   transition: transform 0.6s var(--ease-out);
 }
 .play-card:hover img { transform: scale(1.04); }
+button.play-card { padding: 0; border: 0; cursor: zoom-in; font: inherit; }
 
-/* Testimonials */
-.testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-.testimonial {
+/* Phone frame for screen recordings: dark bezel, rounded screen. The card shows the
+   top of the phone rising from the bottom edge; the lightbox shows all of it. */
+.phone {
+  --bezel: 6px;
+  --screen-radius: 26px;
+  flex: none;
+  padding: var(--bezel);
+  border-radius: calc(var(--screen-radius) + var(--bezel));
+  background: #1b1b1d;
+  box-shadow: inset 0 0 0 1.5px #3a3a3d, 0 18px 40px rgba(0, 0, 0, 0.22);
+  transform-origin: top left;
+}
+.phone video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 720 / 1566;
+  border-radius: var(--screen-radius);
+  background: #151417;
+}
+button.play-card--phone {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 10%;
+  background: linear-gradient(180deg, #ecebf0 0%, #d9d7e0 100%);
+}
+.play-card--phone .phone { width: 46%; transition: transform 0.6s var(--ease-out); }
+.play-card--phone:hover .phone { transform: translateY(-6px); }
+.lightbox .phone {
+  --bezel: 12px;
+  --screen-radius: 44px;
+  height: calc(100dvh - 240px);
+  max-height: 900px;
+  width: auto;
+  aspect-ratio: 744 / 1590;
+  box-shadow: inset 0 0 0 2px #3a3a3d;
+}
+.lightbox .phone video { height: 100%; width: 100%; }
+
+/* Photo collage: one large tile on the left, a 2x2 grid of small ones on the right */
+.collage {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  transform-origin: top left;
+}
+.collage__tile { overflow: hidden; background: var(--placeholder); }
+.collage__tile:first-child { grid-row: 1 / 3; }
+.collage__tile img { width: 100%; height: 100%; object-fit: cover; }
+.play-card--collage .collage__tile img { transition: transform 0.6s var(--ease-out); }
+.play-card--collage:hover .collage__tile img { transform: scale(1.04); }
+.collage--large {
+  /* Same shape as the card (4 : 3.4), so it scales straight up out of it without
+     the tiles rearranging. Fits the screen both ways. */
+  gap: 8px;
+  width: min(1000px, calc((100dvh - 240px) * 4 / 3.4), calc(100vw - 2 * var(--gutter)));
+  height: auto;
+  aspect-ratio: 4 / 3.4;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.collage--large .collage__tile { background: #2a2a2a; }
+.play-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* Play lightbox: photo expands out of its card over a dark overlay, caption below */
+.lightbox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+.lightbox::backdrop { background: rgba(10, 10, 10, 0.88); animation: lightbox-fade 0.4s var(--ease-out); }
+.lightbox.is-closing::backdrop { animation: lightbox-fade-out 0.28s ease-in forwards; }
+/* Content slides up into place on open, and back down on close */
+.lightbox[open] .lightbox__figure,
+.lightbox[open] .intro-overlay__player { animation: lightbox-up 0.5s var(--ease-out) both; }
+.lightbox.is-closing .lightbox__figure,
+.lightbox.is-closing .intro-overlay__player { animation: lightbox-down 0.28s ease-in forwards; }
+.lightbox.is-closing .lightbox__close { opacity: 0; transition: opacity 0.2s; }
+.lightbox__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px var(--gutter) 40px;
+  cursor: zoom-out;
+}
+.lightbox__figure {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  min-height: 280px;
+  align-items: center;
+  gap: 24px;
+  max-width: 1100px;
+  max-height: 100%;
+  margin: 0;
+  cursor: auto;
+}
+.lightbox__img {
+  max-width: 100%;
+  max-height: calc(100dvh - 240px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  transform-origin: top left;
+}
+.lightbox__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 600px;
+  text-align: center;
+  color: #fff;
+}
+.lightbox__title { font-size: var(--fs-md); }
+.lightbox__text { font-size: var(--fs-sm); line-height: 1.6; color: rgba(255, 255, 255, 0.78); }
+.lightbox__close {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.lightbox__close:hover { background: rgba(255, 255, 255, 0.24); }
+.lightbox__close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@keyframes lightbox-fade { from { opacity: 0; } }
+@keyframes lightbox-fade-out { to { opacity: 0; } }
+@keyframes lightbox-up { from { opacity: 0; transform: translateY(48px); } }
+@keyframes lightbox-down { to { opacity: 0; transform: translateY(48px); } }
+@media (prefers-reduced-motion: reduce) {
+  .lightbox::backdrop, .lightbox[open] .lightbox__figure, .lightbox[open] .intro-overlay__player { animation: none; }
+}
+
+/* Testimonials ("Kind words"): a featured note, then a row of three */
+.kw { display: flex; flex-direction: column; gap: 32px; }
+.kw__card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
   padding: 32px;
   border-radius: 24px;
   background: #f7f7f5;
 }
-.testimonial__quote { font-size: var(--fs-md); line-height: 1.3; color: var(--ink); }
-.testimonial__quote p + p { margin-top: 16px; }
-.testimonial__by { display: flex; flex-direction: column; margin-top: 24px; font-weight: 400; }
-.testimonial__name { font-weight: 500; }
-.testimonial__role { color: var(--muted); }
-.testimonial--empty {
-  justify-content: center;
-  align-items: center;
-  background: none;
-  border: 1px dashed #d4d4d4;
-  color: var(--muted);
+.kw__card--featured { flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 48px; padding: 48px; }
+.kw__main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.kw__side { flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.kw__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
+.kw__tag {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fff;
+  color: #555;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
 }
+.kw__pull { margin: 0; font-weight: 200; font-size: var(--fs-md); line-height: 1.3; letter-spacing: -0.04em; }
+.kw__card--featured .kw__pull { font-size: var(--fs-xl); line-height: 1.15; }
+.kw__by { display: flex; align-items: center; gap: 12px; }
+.kw__photo { width: 48px; height: 48px; flex: none; border-radius: 16px; object-fit: cover; background: var(--placeholder); }
+.kw__who { display: flex; flex-direction: column; }
+.kw__name { font-weight: 500; }
+.kw__role { font-weight: 400; color: #6b6b6b; }
+.kw__more {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.kw__card:not(.kw__card--featured) .kw__more { margin-top: auto; }
+.kw__more:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 
 /* About */
 .about {
@@ -504,9 +695,7 @@ a.placeholder:hover {
 @media (max-width: 900px) {
   :root { --gutter: 16px; }
   .hero { grid-template-columns: 1fr; padding-bottom: 80px; }
-  .hero__intro { order: -1; justify-self: center; padding-right: 0; }
-  .avatar { width: 220px; height: 220px; }
-  .sidequests, .testimonials { grid-template-columns: 1fr; }
+  .sidequests { grid-template-columns: 1fr; }
   .work { aspect-ratio: 4 / 3; }
 }
 @media (max-width: 900px) {
@@ -537,11 +726,6 @@ a.placeholder:hover {
   .about__divider { margin: 32px 0; }
   .history__row { grid-template-columns: 1fr; gap: 8px; }
 }
-@media (max-width: 600px) {
-  h1, h2 { font-size: var(--fs-md); }
-  .logo img { width: 72px; height: 72px; }
-  .logos { flex-wrap: wrap; }
-}
 
 /* Intro video */
 .avatar__video {
@@ -568,3 +752,167 @@ section[id] { scroll-margin-top: 110px; }
 }
 .nav .pill a:hover { background: #f4f4f4; }
 .nav .pill a.is-current { background: var(--accent-soft); color: var(--accent); }
+
+/* Phones: signature left, Resume right. The section links drop, since it's one
+   scrolling page. */
+@media (max-width: 600px) {
+  .nav .pill { display: none; }
+}
+
+/* Tablets and phones: headline, the two intro lines, then the intro video (circle
+   thumbnail with "Let me introduce myself!" beside it), then the logos. */
+@media (max-width: 900px) {
+  .hero { row-gap: 16px; }
+  .hero__text { display: contents; }
+  .hero h1 { margin-bottom: 0; font-size: var(--fs-xl); }
+  .hero p + p { margin-top: 0; }
+  .hero__intro {
+    order: 1;
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    justify-self: start;
+    width: auto;
+    gap: 20px;
+    margin: 24px 0 16px;
+    padding-right: 0;
+  }
+  .hero__intro .avatar { width: 220px; height: 220px; flex: none; }
+  /* Play button sits over the bottom of the circle, as on desktop */
+  .hero__intro .play { position: absolute; left: 80px; top: 176px; margin: 0; }
+  .hero__intro .intro-text { width: auto; min-height: 0; text-align: left; }
+  .hero__intro .intro-caption { align-self: center; max-width: 150px; }
+  .hero__intro .captions { align-self: center; max-width: 320px; } /* live captions beside the circle */
+  .hero .logos { order: 2; }
+}
+/* Phones: a smaller circle, the video opens in an overlay (which shows the captions),
+   and the logos are hidden for now. */
+@media (max-width: 600px) {
+  .hero { padding-bottom: 64px; }
+  .hero__intro .avatar { width: 180px; height: 180px; }
+  .hero__intro .play { left: 60px; top: 136px; }
+  .hero__intro .captions { display: none; }
+  .hero .logos { display: none; }
+}
+/* Touch screens have no hover, so the "See in Experience" label never shows there */
+@media (hover: none) {
+  .logo__tip { display: none; }
+}
+
+
+/* Scroll reveal (see src/reveal.js). Uses the `translate` property so it doesn't
+   fight elements that already have a `transform`, like the tilted polaroids. */
+.reveal {
+  opacity: 0;
+  translate: 0 16px;
+  transition: opacity 0.6s var(--ease-out), translate 0.6s var(--ease-out);
+}
+.reveal.is-revealed { opacity: 1; translate: none; }
+
+/* Phones: no pop-outs on the case study cards (prompt, activity bubbles, sync bar).
+   The cards still turn from gray to color as they scroll in. */
+@media (max-width: 600px) {
+  .ilc__pop, .rc__toast, .cfc__status { display: none; }
+}
+
+/* Intro video overlay (phones): large circle, play/pause, captions below */
+.hero__intro { cursor: pointer; }
+.intro-overlay .lightbox__inner { flex-direction: column; }
+.intro-overlay__player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(80vw, 360px);
+  cursor: auto;
+}
+.intro-overlay__circle {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #2a2a2a;
+  cursor: pointer;
+}
+.intro-overlay__player.is-playing .icon-play { display: none; }
+.intro-overlay__player.is-playing .icon-pause { display: block; }
+.intro-overlay__player.is-playing .play { padding-left: 0; }
+.intro-overlay__captions {
+  min-height: 5em; /* room for ~3 lines so nothing jumps */
+  margin-top: 24px;
+  text-align: center;
+  line-height: 1.7;
+  color: #fff;
+}
+.intro-overlay__captions span {
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(30, 30, 30, 0.78);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Case study pages: current section + dropdown in the nav (phones and small tablets,
+   where the side menu would otherwise stack above the content) */
+.nav__sections { display: none; position: relative; min-width: 0; }
+.nav__section-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  /* Same mono style as the case study side menu */
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0078bd;
+  cursor: pointer;
+}
+.nav__section-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav__section-btn svg { flex: none; transition: transform 0.25s var(--ease-out); }
+.nav__section-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.nav__section-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.nav__section-list {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  min-width: 220px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+  transform: translateX(-50%);
+  animation: section-list-in 0.2s var(--ease-out);
+}
+.nav__section-list a {
+  display: block;
+  padding: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #56677a;
+  transition: color 0.2s;
+}
+.nav__section-list a:hover,
+.nav__section-list a.is-current { color: #0078bd; }
+@keyframes section-list-in { from { opacity: 0; transform: translate(-50%, -4px); } }
+@media (max-width: 760px) {
+  .nav__sections { display: block; flex: 0 1 auto; margin: 0 8px; }
+  .rcs-side { display: none; }
+  .nav:has(.nav__sections) .pill { display: none; }
+  /* Make room for longer section names */
+  .nav:has(.nav__sections) .nav__logo img { width: 80px; }
+  .nav:has(.nav__sections) .nav__cta { padding: 10px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav__section-list { animation: none; }
+}
