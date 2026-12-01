@@ -2,12 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { links } from '../data.js';
 import posthog, { isPostHogConfigured } from '../posthog.js';
 
-// Play is still in progress, so its link shows on the local dev server only (see App.jsx).
 const SECTIONS = [
   { id: 'work', label: 'Work' },
-  { id: 'play', label: 'Play', wip: true },
+  { id: 'play', label: 'Play' },
   { id: 'about', label: 'About' },
-].filter((s) => !s.wip || import.meta.env.DEV);
+];
 
 export function ArrowIcon() {
   return (
