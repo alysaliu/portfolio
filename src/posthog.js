@@ -25,11 +25,19 @@ if (isPostHogConfigured) {
     },
   });
 
-  // Exclude your own browser on the live site: visit any page with ?internal=1 once
-  // (remembered on that browser), or ?internal=0 to start counting again.
-  const internal = new URLSearchParams(window.location.search).get('internal');
-  if (internal === '1') posthog.opt_out_capturing();
-  if (internal === '0') posthog.opt_in_capturing();
+  const params = new URLSearchParams(window.location.search);
+
+  // Label your own browser: visit any page with ?me=1 once (remembered on that browser).
+  // Your visits are still recorded, but as the person "Alysa (owner)" with is_owner = true,
+  // so they're easy to spot in sessions and to filter out of charts.
+  if (params.get('me') === '1') {
+    posthog.identify('site-owner', { name: 'Alysa (owner)', is_owner: true });
+  }
+
+  // Or exclude your own browser entirely: ?internal=1 stops sending anything from it,
+  // ?internal=0 starts counting again.
+  if (params.get('internal') === '1') posthog.opt_out_capturing();
+  if (params.get('internal') === '0') posthog.opt_in_capturing();
 }
 
 export default posthog;
