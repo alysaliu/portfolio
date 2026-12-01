@@ -6,7 +6,7 @@
   position: relative;
   display: block;
   width: 100%;
-  max-width: 600px;
+  max-width: 704px; /* 440 × 1.6: the hero video's shape, so it fits exactly */
   height: 440px;
   border-radius: 24px;
   color: #fff;
@@ -23,15 +23,17 @@
   filter: grayscale(1) brightness(.92);
   transition: filter 360ms ease;
 }
+/* Peek: drawn wider than the card so only its upper-left corner shows, running off
+   the right and bottom edges (like the Connect Portal card) */
 .ilc__shot {
-  position: absolute; left: 90px; top: 60px; width: 540px;
-  border-radius: 10px 0 0 10px; overflow: hidden;
-  border: 1px solid rgba(255,255,255,.14); border-right: 0;
+  position: absolute; left: 90px; top: 44px; width: 900px;
+  border-radius: 12px 0 0 0; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.14); border-right: 0; border-bottom: 0;
   box-shadow: 0 20px 40px rgba(3,8,18,.45);
   background: #fff;
   transition: transform 360ms cubic-bezier(.2,.8,.2,1);
 }
-.ilc__shot img { display: block; width: 540px; height: auto; }
+.ilc__shot img { display: block; width: 100%; height: auto; }
 
 
 /* Callouts */

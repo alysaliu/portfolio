@@ -1,22 +1,17 @@
 import './RhythmCard.css';
+import CardHeroVideo from './CardHeroVideo.jsx';
 import posthog, { isPostHogConfigured } from '../../posthog.js';
-
-const AES = [
-  { initials: 'J',  name: 'Jane',   action: 'called Adidas',            color: '#6D28D9', pos: 'rc__toast--1' },
-  { initials: 'JR', name: 'Joanne', action: 'followed up with Chewy',   color: '#0F766E', pos: 'rc__toast--2' },
-  { initials: 'EK', name: 'Erika',  action: 'logged notes on Canon',    color: '#B45309', pos: 'rc__toast--3' },
-];
 
 /**
  * Rhythm case study card (600×440).
- * Rest: grayscale. Scrolled into view (`inView`): color returns, then AE avatars pop in
- * one by one and their task text rolls out from behind each avatar.
+ * Rest: grayscale screenshot. Scrolled into view (`inView`): color returns and the
+ * case study's hero video plays over the whole card.
  */
 export default function RhythmCard({
   href = '#',
   open = false,
   inView = false,
-  screenshot = 'assets/work/rhythm-1200.jpg',
+  screenshot = 'assets/work/rhythm-1800.jpg',
 }) {
   return (
     <a
@@ -36,16 +31,9 @@ export default function RhythmCard({
             alt="Salesloft Rhythm workspace: welcome tasks, pipeline metrics, an activity leaderboard and a prioritized accounts list"
           />
         </div>
+        {/* Bands match the video: dark nav bar on top, light page below */}
+        <CardHeroVideo src="assets/work/cards/rhythm.mp4" inView={inView} ground="linear-gradient(#0c0d12 50%, #f4f6f8 50%)" />
       </div>
-
-      {AES.map((ae) => (
-        <div key={ae.name} className={`rc__toast ${ae.pos}`} aria-hidden="true">
-          <span className="rc__pill">
-            <span><strong>{ae.name}</strong> {ae.action}</span>
-          </span>
-          <span className="rc__avatar" style={{ background: ae.color }}>{ae.initials}</span>
-        </div>
-      ))}
     </a>
   );
 }

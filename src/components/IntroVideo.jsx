@@ -67,6 +67,24 @@ function PlayButton({ playing, onClick }) {
 }
 
 // Slides the content down and fades it before closing (see .lightbox.is-closing)
+// Each letter rises slightly in turn, in a gentle wave every few seconds, to draw the
+// eye to the caption. Screen readers get the plain text (see index.css .wave).
+function WaveText({ text }) {
+  return (
+    <span className="wave" aria-label={text}>
+      {text.split(' ').map((word, w, words) => {
+        const start = words.slice(0, w).join(' ').length + (w ? 1 : 0); // letter index for the stagger
+        return (
+          <span key={w} className="wave__word" aria-hidden="true">
+            {[...word].map((ch, i) => <span key={i} style={{ '--i': start + i }}>{ch}</span>)}
+            {w < words.length - 1 && ' '}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
 const closeOverlay = (dialog) => {
   if (!dialog?.open) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { dialog.close(); return; }
@@ -139,7 +157,7 @@ export default function IntroVideo() {
         </div>
         <PlayButton playing={playing} onClick={onTap} />
         <div className="intro-text">
-          <p className="serif intro-caption"><em>Let me introduce myself!</em></p>
+          <p className="serif intro-caption"><em><WaveText text="Let me introduce myself!" /></em></p>
           <p className="captions" aria-live="off">{caption && <span>{caption}</span>}</p>
         </div>
       </div>

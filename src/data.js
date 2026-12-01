@@ -90,10 +90,9 @@ export const testimonials = [
     name: 'Ryan Furuyama',
     role: 'Design Manager, Supio',
     photo: 'assets/testimonials/ryan.jpg',
-    more: 'Read Ryan’s full note',
   },
   {
-    tag: 'Speed & customer insight',
+    tag: 'Speed',
     pull: 'We’d have a quick discussion about an idea, and she’d already have something to show me, often within the same day.',
     quote: [
       'One thing that really stood out to me was how naturally she connected customer feedback to product decisions. After our planning discussions, she would proactively post in Slack to gather more context from other teams and initiate conversations with customers. I personally learned a lot from how proactive she was about reaching out to customers. With that context, she always had a clear sense of which parts of the user experience we shouldn’t compromise on, even when we had to cut scope.',
@@ -109,11 +108,11 @@ export const testimonials = [
     pull: 'She has independently driven vision work that redefined the product roadmap.',
     quote: 'Alysa is a talented, thoughtful product designer with strong product sense who truly understands what matters. She has independently driven vision work that redefined the product roadmap and modeled new paradigms to align with customers’ mental models. She’s a systems thinker, and it’s been an incredible privilege to watch her grow her skills from her internship through evolving into the designer she is today.',
     name: 'Taylor Wagner',
-    role: 'Former Head of Product, Supio · Former VP of Design, Salesloft',
+    role: 'Head of Product, Supio · VP of Design, Salesloft',
     photo: 'assets/testimonials/taylor.jpg',
   },
   {
-    tag: 'First principles',
+    tag: 'Customer insight',
     pull: 'She worked from first principles and made sure our team was solving the right problem for our users.',
     quote: 'I was the lead PM on Rhythm at Salesloft and worked with Alysa for about a year. She worked from first principles and made sure our team was solving the right problem for our users and their specific jobs to be done. She’s a genuine leader who turned around high-quality designs quickly, and the whole team loved working with her.',
     name: 'Christian Olsen',
@@ -155,9 +154,8 @@ export const play = [
 
 // `position` is the CSS object-position used to frame each photo.
 export const polaroids = [
-  { image: 'assets/about/emt.jpg?v=2', alt: 'Alysa practicing EMT patient assessment on a friend', position: '50% 35%' },
-  { image: 'assets/about/painting.jpg?v=3', alt: 'Watercolor still life of a pumpkin on a box', position: '50% 50%' },
   { image: 'assets/about/hero.jpg?v=2', alt: 'Alysa smiling at a restaurant table', position: '50% 30%' },
+  { image: 'assets/about/painting.jpg?v=3', alt: 'Watercolor still life of a pumpkin on a box', position: '50% 50%' },
   { image: 'assets/about/photography.jpg?v=3', alt: 'Golden Gate Bridge at a pink sunset, reflected in tide pools on the beach', position: '50% 38%' },
   { image: 'assets/about/reading.jpg', alt: 'Cover of the novel American Hagwon by Min Jin Lee: an orange pencil and its shaving on a black background', position: '50% 45%' },
 ];

@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { polaroids, history } from '../data.js';
 import { ArrowIcon } from './Nav.jsx';
 
@@ -30,12 +31,45 @@ function History() {
   ));
 }
 
-export default function About() {
-  return (
-    <section id="about" className="section about">
-      <h2 className="serif">About me</h2>
+// The photo row. On tablets and phones it becomes a swipeable carousel (see
+// .polaroids in index.css) showing two and a half photos, paged two at a time,
+// with a dot per page below. On desktop it's a plain row and the dots are hidden.
+const PER_PAGE = 2;
 
-      <div className="polaroids">
+function Polaroids() {
+  const trackRef = useRef(null);
+  const [page, setPage] = useState(0);
+  const pages = Math.ceil(polaroids.length / PER_PAGE);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+      let best = 0;
+      let bestDist = Infinity;
+      for (let p = 0; p < pages; p += 1) {
+        const el = track.children[p * PER_PAGE];
+        const d = Math.abs(el.offsetLeft - pad - track.scrollLeft);
+        if (d < bestDist) { bestDist = d; best = p; }
+      }
+      setPage(best);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    track.addEventListener('scroll', onScroll, { passive: true });
+    return () => { track.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
+  }, [pages]);
+
+  const goTo = (p) => {
+    const track = trackRef.current;
+    const pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+    track.scrollTo({ left: track.children[p * PER_PAGE].offsetLeft - pad, behavior: 'smooth' });
+  };
+
+  return (
+    <>
+      <div className="polaroids" ref={trackRef} role="region" aria-label="Photos" tabIndex={0}>
         {polaroids.map((p, i) => (
           <figure key={i} className="polaroid">
             <div className="polaroid__photo">
@@ -44,6 +78,28 @@ export default function About() {
           </figure>
         ))}
       </div>
+      <div className="polaroid-dots">
+        {Array.from({ length: pages }, (_, p) => (
+          <button
+            key={p}
+            type="button"
+            className={p === page ? 'is-current' : undefined}
+            aria-label={`Photos page ${p + 1} of ${pages}`}
+            aria-current={p === page ? 'true' : undefined}
+            onClick={() => goTo(p)}
+          />
+        ))}
+      </div>
+    </>
+  );
+}
+
+export default function About() {
+  return (
+    <section id="about" className="section about">
+      <h2 className="serif">About me</h2>
+
+      <Polaroids />
 
       <div className="about__text">
         <h3 className="serif">My journey to design</h3>

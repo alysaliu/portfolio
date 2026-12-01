@@ -5,7 +5,7 @@
   --cfc-delay: 900ms; /* wait before the cursor comes in to click Sync */
   position: relative;
   display: block;
-  width: 600px;
+  width: 704px; /* 440 × 1.6: the hero video's shape, so it fits exactly */
   height: 440px;
   border-radius: 24px;
   color: #fff;
@@ -22,14 +22,16 @@
   filter: grayscale(1) brightness(.92);
   transition: filter 360ms ease;
 }
+/* Peek: drawn wider than the card so only its upper-left corner shows, running off
+   the right and bottom edges (like the Connect Portal card) */
 .cfc__shot {
-  position: absolute; left: 90px; top: 60px; width: 530px;
-  border-radius: 10px; overflow: hidden;
+  position: absolute; left: 90px; top: 44px; width: 900px;
+  border-radius: 12px 0 0 0; overflow: hidden;
   box-shadow: 0 30px 60px rgba(6,12,32,.45);
   background: #fff;
   transition: transform 360ms cubic-bezier(.2,.8,.2,1);
 }
-.cfc__shot img { display: block; width: 530px; height: auto; }
+.cfc__shot img { display: block; width: 100%; height: auto; }
 
 
 /* Sync status bar */

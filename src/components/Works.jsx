@@ -12,13 +12,14 @@ const ANIMATED = {
   'case-file-syncing': CaseFileSyncingCard,
 };
 
-// Each card is drawn at its desktop size (600 wide) and scaled down as a whole on
-// narrow screens. `left` / `right` are how far its pop-outs reach past the card's
-// edges (in card pixels), so the scaled card plus pop-outs stays inside the screen.
+// Each card is drawn at its desktop size (704 wide, the hero videos' shape at 440
+// tall) and scaled down as a whole on narrow screens. `left` / `right` are how far
+// anything reaches past the card's edges (in card pixels); nothing does now.
+const CARD_W = 704;
 const CARD = {
-  ledger: { height: 440, left: 0, right: 64 },
-  rhythm: { height: 440, left: 76, right: 32 },
-  'case-file-syncing': { height: 440, left: 0, right: 120 },
+  ledger: { height: 440, left: 0, right: 0 },
+  rhythm: { height: 396, left: 0, right: 0 },
+  'case-file-syncing': { height: 440, left: 0, right: 0 },
   compact: { height: 270, left: 0, right: 0 },
 };
 const SCREEN_MARGIN = 8; // keep pop-outs this far from the screen edge
@@ -34,12 +35,12 @@ function useFit(ref, { left, right }) {
       const phone = window.matchMedia('(max-width: 600px)').matches;
       const l = phone ? 0 : left;
       const r = phone ? 0 : right;
-      const scale = Math.min(1, column.width / 600, (vw - 2 * SCREEN_MARGIN) / (600 + l + r));
+      const scale = Math.min(1, column.width / CARD_W, (vw - 2 * SCREEN_MARGIN) / (CARD_W + l + r));
       if (scale >= 1) { setFit({ scale: 1, x: 0 }); return; }
       // Center card + pop-outs on the screen, without letting the card leave its column
-      const total = (600 + l + r) * scale;
+      const total = (CARD_W + l + r) * scale;
       const ideal = (vw - total) / 2 + l * scale - column.left;
-      const x = Math.max(0, Math.min(column.width - 600 * scale, ideal));
+      const x = Math.max(0, Math.min(column.width - CARD_W * scale, ideal));
       setFit({ scale, x });
     };
     const ro = new ResizeObserver(update);

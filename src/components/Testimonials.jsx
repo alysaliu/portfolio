@@ -1,10 +1,7 @@
+import { useRef, useState } from 'react';
 import { testimonials } from '../data.js';
 
-const Chevron = () => (
-  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M6 9l6 6 6-6" />
-  </svg>
-);
+const CLOSE_MS = 280; // matches .lightbox.is-closing in index.css
 
 function Person({ t }) {
   return (
@@ -18,18 +15,33 @@ function Person({ t }) {
   );
 }
 
-// "Read full note" is a placeholder for now: it doesn't expand anything yet.
-const More = ({ t }) => (
-  <button type="button" className="kw__more">
-    <span>{t.more ?? 'Read full note'}</span>
-    <Chevron />
-  </button>
-);
-
-// One featured note on top, then a row of three. Each shows a pull quote; the full
-// notes live in data.js for when "Read full note" is wired up.
+// One featured note on top, then a row of three. Each shows a pull quote; "Read full
+// note" opens the whole note in an overlay (slides up, like the Play overlay).
 export default function Testimonials() {
   const [featured, ...rest] = testimonials;
+  const dialogRef = useRef(null);
+  const openerRef = useRef(null);
+  const [active, setActive] = useState(null);
+
+  const open = (t, e) => {
+    openerRef.current = e.currentTarget;
+    setActive(t);
+    requestAnimationFrame(() => dialogRef.current.showModal());
+  };
+  const close = () => {
+    const dialog = dialogRef.current;
+    if (!dialog?.open) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { dialog.close(); return; }
+    dialog.classList.add('is-closing');
+    setTimeout(() => { dialog.close(); dialog.classList.remove('is-closing'); }, CLOSE_MS);
+  };
+
+  const More = ({ t }) => (
+    <button type="button" className="kw__more" onClick={(e) => open(t, e)}>
+      {t.more ?? 'Read full note'}
+    </button>
+  );
+
   return (
     <section id="testimonials" className="section">
       <h2 className="serif">Kind words from teammates</h2>
@@ -55,6 +67,34 @@ export default function Testimonials() {
           ))}
         </div>
       </div>
+
+      <dialog
+        ref={dialogRef}
+        className="lightbox kw-note"
+        aria-label={active ? `Note from ${active.name}` : undefined}
+        onCancel={(e) => { e.preventDefault(); close(); }}
+        onClick={(e) => { if (e.target === e.currentTarget || e.target.classList.contains('lightbox__inner')) close(); }}
+        onClose={() => { setActive(null); openerRef.current?.focus(); }}
+      >
+        {active && (
+          <div className="lightbox__inner">
+            <figure className="lightbox__figure kw__card kw-note__card">
+              <span className="kw__tag">{active.tag}</span>
+              <blockquote className="kw-note__quote">
+                {[].concat(active.quote).map((para, j, all) => (
+                  <p key={j}>{j === 0 && '“'}{para}{j === all.length - 1 && '”'}</p>
+                ))}
+              </blockquote>
+              <Person t={active} />
+            </figure>
+            <button type="button" className="lightbox__close" onClick={close} aria-label="Close">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+            </button>
+          </div>
+        )}
+      </dialog>
     </section>
   );
 }

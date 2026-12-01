@@ -10,6 +10,7 @@ import './posthog.js';
 import { portfolioLogger } from './posthog-logs.js';
 import { trackCaseStudy } from './tracking.js';
 import { revealOnScroll } from './reveal.js';
+import { animateLayoutShifts } from './layoutShift.js';
 import './index.css';
 
 // Case study pages, picked by path; no router library.
@@ -33,6 +34,8 @@ function CaseStudyTracking({ slug }) {
 // Fades page blocks in as they scroll into view (after the page has rendered)
 function Reveal() {
   useEffect(() => revealOnScroll(), []);
+  // Blocks glide to their new spots when the window crosses a breakpoint
+  useEffect(() => animateLayoutShifts(), []);
   return null;
 }
 

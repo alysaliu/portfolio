@@ -74,6 +74,9 @@ main {
 .nav__logo img { width: 96px; height: auto; }
 .nav__right { display: flex; align-items: center; gap: 12px; }
 .btn-primary.nav__cta { margin-top: 0; padding: 10px 20px; }
+/* Resume: white, with the same soft shadow as the section pill beside it */
+.nav__cta.btn-primary { background: var(--bg); color: var(--ink); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); }
+.nav__cta.btn-primary:hover { background: var(--bg); color: var(--ink); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16); }
 
 .pill {
   display: inline-flex;
@@ -93,7 +96,7 @@ main {
   column-gap: 100px;
   row-gap: 48px;
   align-items: center;
-  padding: 16px 0 24px;
+  padding: 16px 0 24px 16px; /* 16px in on the left, to line up with the signature */
 }
 .hero__text { max-width: 760px; }
 .hero h1 { margin-bottom: 32px; }
@@ -241,6 +244,8 @@ mark {
 .section { padding-bottom: 96px; }
 .section h2 { margin-bottom: 24px; }
 #work h2, #play h2 { text-align: center; }
+/* Kind words isn't a nav section, so its title sits a step below the others */
+#testimonials h2 { font-size: var(--fs-md); line-height: 30px; color: #767676; } /* softer gray, as in the history lists */
 
 .placeholder {
   display: block;
@@ -257,16 +262,16 @@ a.placeholder:hover {
    their edges on hover, so the column stays overflow: visible with room around it. */
 .works {
   display: grid;
-  grid-template-columns: minmax(0, 600px);
+  grid-template-columns: minmax(0, 704px);
   justify-content: center;
   gap: 64px;
   margin: 0 auto;
   padding-top: 12px; /* room for popups above the first card */
 }
 /* Text around each card: title above, roles + company/year below. */
-.work-item { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 20px; }
+.work-item { width: 100%; max-width: 704px; display: flex; flex-direction: column; gap: 20px; }
 .work-item__frame { position: relative; }
-.work-item__scale { width: 600px; transform-origin: top left; }
+.work-item__scale { width: 704px; transform-origin: top left; }
 .work-item__head { display: flex; flex-direction: column; gap: 8px; }
 .work-item__meta {
   font-family: var(--mono);
@@ -617,7 +622,7 @@ button.play-card--phone {
 .history__tag { margin-left: 8px; color: var(--history-muted); }
 .about .history__row .history__note { margin-top: 4px; font-size: 14px; color: var(--history-muted); }
 
-/* Polaroids below "About me": a row of tiles, each tilted a few degrees like the logos */
+/* Photos below "About me": rounded cards, each tilted a few degrees like the logos */
 .polaroids {
   width: 100%;
   overflow-x: clip; /* rotated cards never widen the page */
@@ -626,24 +631,24 @@ button.play-card--phone {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  gap: 16px;
+  gap: 24px;
   margin: 24px 0 48px;
 }
 .polaroid {
   --rot: 0deg;
   flex: 0 0 auto;
-  width: 200px;
-  padding: 12px 12px 48px; /* thick polaroid bottom edge */
-  background: #fff;
+  width: 220px;
+  margin: 0;
+  border-radius: var(--radius-card, 24px);
+  overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08);
   transform: rotate(var(--rot));
   transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
 }
-.polaroid:nth-child(1) { --rot: -5deg; }
-.polaroid:nth-child(2) { --rot: 4deg; }
+.polaroid:nth-child(1) { --rot: -4deg; }
+.polaroid:nth-child(2) { --rot: 3deg; }
 .polaroid:nth-child(3) { --rot: -3deg; }
-.polaroid:nth-child(4) { --rot: 5deg; }
-.polaroid:nth-child(5) { --rot: -4deg; }
+.polaroid:nth-child(4) { --rot: 4deg; }
 .polaroid:hover {
   z-index: 4;
   transform: translateY(-4px) rotate(var(--rot)) scale(1.05);
@@ -651,14 +656,8 @@ button.play-card--phone {
 }
 .polaroid__photo {
   position: relative;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  padding: 16px;
+  aspect-ratio: 3 / 4; /* the photos' own shape, so nothing is cropped */
   background: #e8e7e3;
-  color: #8a8a86;
-  text-align: center;
 }
 .polaroid__photo img {
   position: absolute;
@@ -698,31 +697,7 @@ button.play-card--phone {
   .sidequests { grid-template-columns: 1fr; }
   .work { aspect-ratio: 4 / 3; }
 }
-@media (max-width: 900px) {
-  .polaroids { gap: 10px; }
-  .polaroid { width: 150px; padding: 8px 8px 32px; }
-  .polaroid__photo span { display: none; }
-  .polaroid__photo img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.polaroid figcaption { font-size: var(--fs-sm); padding: 6px 0 8px; }
-}
 @media (max-width: 600px) {
-  .polaroids { margin-bottom: 64px; }
-  .polaroids { gap: 6px; }
-  .polaroid { width: 18%; padding: 5px 5px 20px; }
-  .polaroid__photo img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.polaroid figcaption { font-size: 14px; white-space: nowrap; }
   .about__divider { margin: 32px 0; }
   .history__row { grid-template-columns: 1fr; gap: 8px; }
 }
@@ -809,11 +784,27 @@ section[id] { scroll-margin-top: 110px; }
 }
 .reveal.is-revealed { opacity: 1; translate: none; }
 
-/* Phones: no pop-outs on the case study cards (prompt, activity bubbles, sync bar).
-   The cards still turn from gray to color as they scroll in. */
-@media (max-width: 600px) {
-  .ilc__pop, .rc__toast, .cfc__status { display: none; }
+/* Case study card hero video: fills the card without cropping, fades in once playing */
+.card-hero {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out);
 }
+.card-hero.is-playing { opacity: 1; }
+.card-hero__edge {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #dddddd;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out);
+}
+.card-hero__edge.is-playing { opacity: 1; }
 
 /* Intro video overlay (phones): large circle, play/pause, captions below */
 .hero__intro { cursor: pointer; }
@@ -915,4 +906,88 @@ section[id] { scroll-margin-top: 110px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nav__section-list { animation: none; }
+}
+
+/* Kind words: the full note in an overlay, as one card (scrolls if the note is long) */
+.kw-note__card {
+  align-items: flex-start;
+  width: min(720px, 100%);
+  max-height: calc(100dvh - 128px);
+  overflow-y: auto;
+  padding: 48px;
+  text-align: left;
+}
+.kw-note__quote { margin: 0; display: flex; flex-direction: column; gap: 16px; }
+.kw-note__quote p { margin: 0; }
+@media (max-width: 600px) {
+  .kw-note__card { padding: 24px; }
+}
+
+/* About photos. Tablets: the same row with smaller cards, so all four fit.
+   Phones: a carousel showing two and a half photos at once, snapping a page (two
+   photos) at a time, with a dot per page below. */
+.polaroid-dots { display: none; }
+@media (max-width: 900px) {
+  .polaroid { width: min(180px, calc((100% - 72px) / 4)); } /* four across, three 24px gaps */
+}
+@media (max-width: 600px) {
+  .polaroids {
+    /* gutter + 2.5 cards + 2 gaps = screen width, up to 180px cards on larger phones */
+    --card: min(180px, calc((100vw - 3 * var(--gutter)) / 2.5));
+    justify-content: flex-start;
+    gap: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: var(--gutter);
+    scrollbar-width: none;
+    /* trailing room so the second page can start at the left edge too */
+    padding: 24px calc(var(--card) / 2 + var(--gutter)) 32px var(--gutter);
+    /* run edge to edge, past the page margins */
+    width: calc(100% + 2 * var(--gutter));
+    margin: 16px calc(-1 * var(--gutter)) 0;
+  }
+  .polaroids::-webkit-scrollbar { display: none; }
+  .polaroids:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .polaroid { width: var(--card); scroll-snap-align: start; }
+  .polaroid:nth-child(even) { scroll-snap-align: none; } /* snap per page of two */
+  .polaroid:hover { transform: rotate(var(--rot)); }
+  .polaroid-dots { display: flex; justify-content: center; gap: 4px; margin: 0 0 48px; }
+  .polaroid-dots button {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .polaroid-dots button::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #dddddd;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .polaroid-dots button.is-current::before { background: var(--ink); transform: scale(1.2); }
+  .polaroid-dots button:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-radius: 50%; }
+}
+
+/* "Let me introduce myself!": letters rise 3px one after another, then rest, every
+   2.2s (see WaveText in IntroVideo.jsx) */
+.wave__word { white-space: nowrap; } /* wrap between words, never inside one */
+.wave__word > span {
+  display: inline-block;
+  animation: wave-letter 2.2s var(--ease-out) infinite;
+  animation-delay: calc(var(--i) * 28ms);
+}
+@keyframes wave-letter {
+  0%, 30%, 100% { translate: 0 0; }
+  12% { translate: 0 -3px; }
+}
+.hero__intro.has-started .wave__word > span { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .wave__word > span { animation: none; }
 }
