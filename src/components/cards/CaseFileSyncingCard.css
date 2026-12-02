@@ -25,7 +25,7 @@
 /* Peek: drawn wider than the card so only its upper-left corner shows, running off
    the right and bottom edges (like the Connect Portal card) */
 .cfc__shot {
-  position: absolute; left: 90px; top: 44px; width: 900px;
+  position: absolute; left: 80px; top: 48px; width: 640px;
   border-radius: 12px 0 0 0; overflow: hidden;
   box-shadow: 0 30px 60px rgba(6,12,32,.45);
   background: #fff;
