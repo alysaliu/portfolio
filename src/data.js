@@ -185,5 +185,5 @@ export const history = [
 export const links = {
   email: 'alysaluu@gmail.com',
   linkedin: 'https://www.linkedin.com/in/alysaluu/',
-  resume: 'https://drive.google.com/file/d/1qfDuY725qpWI9fkQ39P-qdPITHnJ7HlL/view?usp=sharing',
+  resume: 'https://drive.google.com/file/d/15fA2IlrVd9WwZcvqpASfm-32myCNMG81/view?usp=sharing',
 };
