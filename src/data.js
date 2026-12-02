@@ -18,7 +18,7 @@ export const works = [
     href: 'instant-ledger',
     title: 'Instant Ledger: Scaling case finances',
     meta: 'Supio · 2025–2026 · 6 min read',
-    desc: 'Case ledgers took our ops team 3–5 days to build. I designed a self-serve flow so firms get them the same day, and manual ops processing dropped to zero.',
+    desc: 'Case ledgers took our ops team 5–7 days to build. I designed a self-serve flow so firms get them the same day, and manual ops processing dropped to zero.',
     quote: {
       text: 'We worked on complicated problems, and I could always trust Alysa to quickly learn unfamiliar spaces and design effectively for them. Throughout her design process, she consistently brought in user feedback to guide and improve her work.',
       name: 'Ryan Furuyama',

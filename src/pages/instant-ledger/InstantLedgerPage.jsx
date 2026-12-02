@@ -242,7 +242,7 @@ export default function InstantLedgerPage() {
             {/* TL;DR */}
             <section id="tldr" className="rcs-section rcs-section--tldr">
               <p className="rcs-mono rcs-eyebrow">TL;DR</p>
-              <p className="rcs-p"><B>Problem. </B>Supio doubled its signed firms in a year, but case finances still ran through a manual ops process. Turnaround slipped to 3–5 days, even for our highest-priority firms.</p>
+              <p className="rcs-p"><B>Problem. </B>Supio doubled its signed firms in a year, but case finances still ran through a manual ops process. Turnaround slipped to 5–7 days, even for our highest-priority firms.</p>
               <p className="rcs-p"><B>What I did. </B>Leadership committed to a self-serve tool, and I designed it. When a competitive review showed the first version wouldn’t sell, I redesigned it as a ledger built for scanning: headline numbers for attorneys, verifiable detail for paralegals.</p>
               <p className="rcs-p"><B>Result. </B>Same-day case finances, and manual ops processing went to zero while firm volume kept growing.</p>
               <div className="rcs-meta">
@@ -268,7 +268,7 @@ export default function InstantLedgerPage() {
             {/* Context */}
             <section id="context" className="rcs-section">
               <p className="rcs-mono rcs-eyebrow">Business context</p>
-              <h2 className="rcs-h2">Signed firms doubled. Case finances still took 3–5 days.</h2>
+              <h2 className="rcs-h2">Signed firms doubled. Case finances still took 5–7 days.</h2>
               <p className="rcs-p">Supio helps personal injury firms build their cases with AI. Case finances, the medical damages ledger that tells a firm what’s owed and to whom, still ran through a manual ops process that couldn’t scale with our growth, and the company didn’t want to keep adding ops headcount to keep up.</p>
               <p className="rcs-p">Leadership committed to a self-serve tool, and I was brought in to design it with two goals:</p>
               <Cards
@@ -567,13 +567,13 @@ export default function InstantLedgerPage() {
             <section id="impact" className="rcs-impact il-impact">
               <div className="rcs-impact__head">
                 <p className="rcs-mono rcs-impact__eyebrow">Impact</p>
-                <h2 className="rcs-impact__h2">3–5 days to same day. Both goals met.</h2>
+                <h2 className="rcs-impact__h2">5–7 days to same day. Both goals met.</h2>
                 <p className="rcs-impact__lede">Case finances went to same-day turnaround, and manual ops processing went to zero while firm volume kept growing.</p>
               </div>
-              <div className="il-turnaround" role="img" aria-label="Turnaround: 3 to 5 days before, same day after">
+              <div className="il-turnaround" role="img" aria-label="Turnaround: 5 to 7 days before, same day after">
                 <div>
                   <span className="rcs-mono">Before</span>
-                  <div><span className="il-turnaround__bar" style={{ width: '72%' }} /><span>3–5 days</span></div>
+                  <div><span className="il-turnaround__bar" style={{ width: '72%' }} /><span>5–7 days</span></div>
                 </div>
                 <div>
                   <span className="rcs-mono">After</span>
