@@ -769,6 +769,13 @@ section[id] { scroll-margin-top: 110px; }
   .hero__intro .captions { display: none; }
   .hero .logos { display: none; }
 }
+/* Very small phones: no room beside the circle, so the caption stacks underneath it
+   (centered under the circle, wrapping between words; the wave animation is unchanged) */
+@media (max-width: 400px) {
+  .hero__intro { flex-direction: column; align-items: flex-start; gap: 0; }
+  .hero__intro .intro-text { width: 180px; margin-top: 28px; text-align: center; }
+  .hero__intro .intro-caption { max-width: none; }
+}
 /* Touch screens have no hover, so the "See in Experience" label never shows there */
 @media (hover: none) {
   .logo__tip { display: none; }
