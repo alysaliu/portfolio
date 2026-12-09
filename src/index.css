@@ -655,6 +655,11 @@ button.play-card--phone {
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16), 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 .polaroid__photo {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  cursor: zoom-in;
   position: relative;
   aspect-ratio: 3 / 4; /* the photos' own shape, so nothing is cropped */
   background: #e8e7e3;
@@ -666,6 +671,7 @@ button.play-card--phone {
   height: 100%;
   object-fit: cover;
 }
+.polaroid__photo:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: inherit; }
 .polaroid figcaption {
   padding: 10px 0 14px;
   font-family: "Caveat", cursive;

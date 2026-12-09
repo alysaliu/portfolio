@@ -35,10 +35,31 @@ function History() {
 // .polaroids in index.css) showing two and a half photos, paged two at a time,
 // with a dot per page below. On desktop it's a plain row and the dots are hidden.
 const PER_PAGE = 2;
+const CLOSE_MS = 280; // matches .lightbox.is-closing in index.css
+const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function Polaroids() {
   const trackRef = useRef(null);
   const [page, setPage] = useState(0);
+  const dialogRef = useRef(null);
+  const [active, setActive] = useState(null);
+  const item = active !== null ? polaroids[active] : null;
+
+  // Open: decode the full image first so nothing flashes in mid-animation (gives up
+  // after 800ms), then the overlay slides up. Close: slide down, then close the dialog.
+  const open = async (i) => {
+    const im = new Image();
+    im.src = polaroids[i].image;
+    await Promise.race([im.decode().catch(() => {}), new Promise((r) => setTimeout(r, 800))]);
+    setActive(i);
+    requestAnimationFrame(() => dialogRef.current.showModal());
+  };
+  const close = () => {
+    const dialog = dialogRef.current;
+    if (reduceMotion()) { dialog.close(); return; }
+    dialog.classList.add('is-closing');
+    setTimeout(() => { dialog.close(); dialog.classList.remove('is-closing'); }, CLOSE_MS);
+  };
   const pages = Math.ceil(polaroids.length / PER_PAGE);
 
   useEffect(() => {
@@ -72,9 +93,9 @@ function Polaroids() {
       <div className="polaroids" ref={trackRef} role="region" aria-label="Photos" tabIndex={0}>
         {polaroids.map((p, i) => (
           <figure key={i} className="polaroid">
-            <div className="polaroid__photo">
+            <button type="button" className="polaroid__photo" onClick={() => open(i)} aria-label={`Open photo: ${p.caption}`}>
               {p.image && <img src={p.image} alt={p.alt} loading="lazy" decoding="async" style={{ objectPosition: p.position }} />}
-            </div>
+            </button>
           </figure>
         ))}
       </div>
@@ -90,6 +111,31 @@ function Polaroids() {
           />
         ))}
       </div>
+
+      <dialog
+        ref={dialogRef}
+        className="lightbox"
+        aria-label={item?.caption}
+        onCancel={(e) => { e.preventDefault(); close(); }}
+        onClick={(e) => { if (e.target === e.currentTarget || e.target.classList.contains('lightbox__inner')) close(); }}
+        onClose={() => { trackRef.current?.children[active]?.querySelector('button')?.focus(); setActive(null); }}
+      >
+        {item && (
+          <div className="lightbox__inner">
+            <figure className="lightbox__figure">
+              <img className="lightbox__img" src={item.image} alt={item.alt} />
+              <figcaption className="lightbox__caption">
+                <span className="lightbox__title serif">{item.caption}</span>
+              </figcaption>
+            </figure>
+            <button type="button" className="lightbox__close" onClick={close} aria-label="Close">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+            </button>
+          </div>
+        )}
+      </dialog>
     </>
   );
 }
